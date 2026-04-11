@@ -218,6 +218,136 @@ export const translations = {
       copyright: "© 2026 Nextechia. All rights reserved.",
       madeWith: "Made with LiDAR and love for the 3D community.",
     },
+    privacy: {
+      metaTitle: "Privacy Policy — VoxelScan",
+      metaDesc: "VoxelScan Privacy Policy. Learn how we handle your data.",
+      backToHome: "← Back to home",
+      title: "Privacy Policy",
+      lastUpdated: "Last updated: April 9, 2026",
+      s1: {
+        title: "1. Introduction",
+        body: 'Nextechia ("we", "our", or "us") operates the VoxelScan mobile application (the "App"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our App. Please read this policy carefully. If you disagree with its terms, please discontinue use of the App.',
+      },
+      s2: {
+        title: "2. Information We Collect",
+        intro:
+          "VoxelScan is designed with privacy first. The App processes 3D scan data exclusively on your device using Apple's ARKit and LiDAR frameworks. We do not upload scan data to any server.",
+        h1: "2.1 Data processed locally (never uploaded)",
+        list1: [
+          "LiDAR depth data and 3D point cloud data",
+          "Camera frames during scanning sessions",
+          "3D mesh geometry and topology",
+          "Exported 3D model files (stored on your device)",
+        ],
+        h2: "2.2 Analytics data (anonymized)",
+        list2: [
+          "Crash reports and diagnostic data via Apple's built-in crash reporting (if enabled in iOS settings)",
+          "Anonymous usage statistics (feature usage counts, session duration)",
+          "Device model and iOS version for compatibility purposes",
+        ],
+        outro:
+          "No personal identifiers are collected. Analytics data is anonymized before transmission and cannot be traced back to individual users.",
+      },
+      s3: {
+        title: "3. Camera and LiDAR Access",
+        body: "VoxelScan requires access to your device's camera and LiDAR sensor to provide 3D scanning functionality. Camera and LiDAR data are processed in real time on your device and are never transmitted to our servers. You can revoke camera access at any time in iOS Settings > VoxelScan > Camera.",
+      },
+      s4: {
+        title: "4. Data Storage",
+        body: "All 3D scan files and models are stored locally on your device. VoxelScan does not use cloud storage. You have full control over your scan files through the iOS Files app and through the export functionality within VoxelScan.",
+      },
+      s5: {
+        title: "5. Third-Party Services",
+        intro:
+          "VoxelScan uses the following Apple frameworks that may be subject to Apple's privacy policies:",
+        list: [
+          "ARKit — Augmented Reality processing",
+          "SceneKit — 3D rendering",
+          "Metal — GPU-accelerated computation",
+          "StoreKit — In-app purchases (if applicable)",
+        ],
+        outro:
+          "We do not share data with any third-party analytics platforms, advertising networks, or data brokers.",
+      },
+      s6: {
+        title: "6. Children's Privacy",
+        body: "VoxelScan does not knowingly collect personal information from children under 13. The App is rated 4+ on the App Store and contains no user-generated content features, social features, or data collection targeting children.",
+      },
+      s7: {
+        title: "7. Your Rights",
+        intro:
+          "Since VoxelScan processes all data locally on your device and collects only anonymized analytics, your rights include:",
+        list: [
+          "Revoking camera/LiDAR access at any time via iOS Settings",
+          "Opting out of analytics via iOS Settings > Privacy > Analytics & Improvements",
+          "Deleting all scan files through the App or iOS Files",
+          "Uninstalling the App to remove all local data",
+        ],
+      },
+      s8: {
+        title: "8. Changes to This Policy",
+        body: 'We may update this Privacy Policy periodically. We will notify you of significant changes through an in-app notice or by updating the "Last updated" date above. Continued use of the App after changes constitutes acceptance of the updated policy.',
+      },
+      s9: {
+        title: "9. Contact Us",
+        body: "For privacy-related questions or concerns, contact us at:",
+        company: "Nextechia",
+        emailLabel: "Email:",
+      },
+    },
+    support: {
+      metaTitle: "Support — VoxelScan",
+      metaDesc: "Get help with VoxelScan. Contact support, FAQs, and troubleshooting.",
+      backToHome: "← Back to home",
+      title: "Support",
+      description:
+        "Need help with VoxelScan? We're here for you. Check the FAQ below or reach out directly.",
+      emailTitle: "Email Support",
+      emailResponse: "Response within 24 hours",
+      faqTitle: "FAQ Below",
+      faqSubtitle: "Common questions answered",
+      faqInstant: "Instant answers",
+      githubTitle: "GitHub Issues",
+      githubLink: "Report a bug",
+      githubSubtitle: "For technical issues",
+      faqHeading: "Frequently Asked Questions",
+      faqs: [
+        {
+          q: "Which devices support VoxelScan?",
+          a: "VoxelScan requires a LiDAR sensor. Compatible devices: iPhone 12 Pro, 12 Pro Max, 13 Pro, 13 Pro Max, 14 Pro, 14 Pro Max, 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, and iPad Pro 2020 or later. iOS 16.0 or later required.",
+        },
+        {
+          q: "Why is my scan incomplete or has holes?",
+          a: "Holes usually appear when surfaces were not captured from all angles. Try scanning more slowly, move closer to reflective or dark surfaces, and ensure good lighting. Avoid scanning mirrors, glass, or highly polished metal as LiDAR may struggle with these materials.",
+        },
+        {
+          q: "How do I export to STL for 3D printing?",
+          a: "After completing a scan, open the scan in the viewer, tap the Share icon in the top-right corner, select Export, choose STL format, then tap Export. You can share the file directly to your computer via AirDrop, Files, or email.",
+        },
+        {
+          q: "What is USDZ format and how do I use it?",
+          a: "USDZ is Apple's augmented reality format. Export a scan as USDZ and share it via Messages, Mail, or AirDrop. The recipient can open it on any Apple device to view the 3D model in AR using AR Quick Look — no app required.",
+        },
+        {
+          q: "My scan is taking too long, what can I do?",
+          a: "Scan time depends on object complexity and size. For faster scans: use Object mode for smaller items, keep a steady pace (not too fast, not too slow), and ensure adequate lighting. Most object scans complete in 1-3 minutes.",
+        },
+        {
+          q: "Can I edit or clean up my scans?",
+          a: "VoxelScan focuses on capturing high-quality scans. For mesh editing, import your OBJ or PLY export into Blender (free), Meshmixer (free), or ZBrush. For 3D printing cleanup, MeshLab and Meshmixer work well.",
+        },
+        {
+          q: "Is my scan data uploaded to any server?",
+          a: "No. All scan processing happens entirely on your device. We never upload LiDAR data, camera frames, or 3D models to any server. Your scans are stored locally and fully under your control.",
+        },
+        {
+          q: "The app crashes during scanning, what should I do?",
+          a: "Try: (1) Restart your iPhone, (2) Ensure iOS is up to date, (3) Close other apps to free RAM before scanning, (4) For complex scans, ensure your device has at least 500MB free storage. If crashes persist, contact us with your device model and iOS version.",
+        },
+      ],
+      stillNeedHelp: "Still can't find what you need?",
+      contactBtn: "Contact Support",
+    },
   },
 
   fr: {
@@ -437,6 +567,136 @@ export const translations = {
       copyright: "© 2026 Nextechia. Tous droits réservés.",
       madeWith: "Fait avec LiDAR et amour pour la communauté 3D.",
     },
+    privacy: {
+      metaTitle: "Politique de confidentialité — VoxelScan",
+      metaDesc: "Politique de confidentialité de VoxelScan. Découvrez comment nous gérons vos données.",
+      backToHome: "← Retour à l'accueil",
+      title: "Politique de confidentialité",
+      lastUpdated: "Dernière mise à jour : 9 avril 2026",
+      s1: {
+        title: "1. Introduction",
+        body: 'Nextechia (« nous », « notre » ou « nos ») exploite l\'application mobile VoxelScan (l\'« Application »). Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre Application. Veuillez lire attentivement cette politique. Si vous n\'êtes pas d\'accord avec ses termes, veuillez cesser d\'utiliser l\'Application.',
+      },
+      s2: {
+        title: "2. Informations que nous collectons",
+        intro:
+          "VoxelScan est conçu en privilégiant la confidentialité. L'application traite les données de scan 3D exclusivement sur votre appareil à l'aide des frameworks ARKit et LiDAR d'Apple. Nous ne téléchargeons aucune donnée de scan vers un serveur.",
+        h1: "2.1 Données traitées localement (jamais téléchargées)",
+        list1: [
+          "Données de profondeur LiDAR et nuage de points 3D",
+          "Images de la caméra pendant les sessions de scan",
+          "Géométrie et topologie du maillage 3D",
+          "Fichiers de modèles 3D exportés (stockés sur votre appareil)",
+        ],
+        h2: "2.2 Données analytiques (anonymisées)",
+        list2: [
+          "Rapports de plantage et données de diagnostic via le système de rapport de plantage intégré d'Apple (si activé dans les paramètres iOS)",
+          "Statistiques d'utilisation anonymes (nombre d'utilisations des fonctionnalités, durée des sessions)",
+          "Modèle d'appareil et version iOS à des fins de compatibilité",
+        ],
+        outro:
+          "Aucun identifiant personnel n'est collecté. Les données analytiques sont anonymisées avant transmission et ne peuvent pas être retracées jusqu'à des utilisateurs individuels.",
+      },
+      s3: {
+        title: "3. Accès à la caméra et au LiDAR",
+        body: "VoxelScan nécessite l'accès à la caméra et au capteur LiDAR de votre appareil pour fournir la fonctionnalité de scan 3D. Les données de la caméra et du LiDAR sont traitées en temps réel sur votre appareil et ne sont jamais transmises à nos serveurs. Vous pouvez révoquer l'accès à la caméra à tout moment dans Réglages iOS > VoxelScan > Caméra.",
+      },
+      s4: {
+        title: "4. Stockage des données",
+        body: "Tous les fichiers et modèles de scan 3D sont stockés localement sur votre appareil. VoxelScan n'utilise pas de stockage cloud. Vous avez un contrôle total sur vos fichiers de scan via l'application Fichiers d'iOS et via la fonctionnalité d'export de VoxelScan.",
+      },
+      s5: {
+        title: "5. Services tiers",
+        intro:
+          "VoxelScan utilise les frameworks Apple suivants qui peuvent être soumis aux politiques de confidentialité d'Apple :",
+        list: [
+          "ARKit — Traitement de réalité augmentée",
+          "SceneKit — Rendu 3D",
+          "Metal — Calcul accéléré par GPU",
+          "StoreKit — Achats intégrés (le cas échéant)",
+        ],
+        outro:
+          "Nous ne partageons aucune donnée avec des plateformes d'analyse tierces, des réseaux publicitaires ou des courtiers en données.",
+      },
+      s6: {
+        title: "6. Confidentialité des enfants",
+        body: "VoxelScan ne collecte pas sciemment d'informations personnelles auprès d'enfants de moins de 13 ans. L'application est classée 4+ sur l'App Store et ne contient aucune fonctionnalité de contenu généré par les utilisateurs, aucune fonctionnalité sociale, ni aucune collecte de données ciblant les enfants.",
+      },
+      s7: {
+        title: "7. Vos droits",
+        intro:
+          "Étant donné que VoxelScan traite toutes les données localement sur votre appareil et ne collecte que des données analytiques anonymisées, vos droits incluent :",
+        list: [
+          "Révoquer l'accès à la caméra/LiDAR à tout moment via les Réglages iOS",
+          "Désactiver les statistiques via Réglages iOS > Confidentialité > Analyse et améliorations",
+          "Supprimer tous les fichiers de scan via l'application ou Fichiers iOS",
+          "Désinstaller l'application pour supprimer toutes les données locales",
+        ],
+      },
+      s8: {
+        title: "8. Modifications de cette politique",
+        body: "Nous pouvons mettre à jour cette politique de confidentialité périodiquement. Nous vous informerons des changements importants par un avis dans l'application ou en mettant à jour la date de « Dernière mise à jour » ci-dessus. L'utilisation continue de l'application après les modifications constitue une acceptation de la politique mise à jour.",
+      },
+      s9: {
+        title: "9. Nous contacter",
+        body: "Pour toute question ou préoccupation liée à la confidentialité, contactez-nous à :",
+        company: "Nextechia",
+        emailLabel: "Email :",
+      },
+    },
+    support: {
+      metaTitle: "Support — VoxelScan",
+      metaDesc: "Obtenez de l'aide avec VoxelScan. Contactez le support, FAQ et dépannage.",
+      backToHome: "← Retour à l'accueil",
+      title: "Support",
+      description:
+        "Besoin d'aide avec VoxelScan ? Nous sommes là pour vous. Consultez la FAQ ci-dessous ou contactez-nous directement.",
+      emailTitle: "Support par email",
+      emailResponse: "Réponse sous 24 heures",
+      faqTitle: "FAQ ci-dessous",
+      faqSubtitle: "Questions courantes",
+      faqInstant: "Réponses instantanées",
+      githubTitle: "Issues GitHub",
+      githubLink: "Signaler un bug",
+      githubSubtitle: "Pour les problèmes techniques",
+      faqHeading: "Questions fréquemment posées",
+      faqs: [
+        {
+          q: "Quels appareils sont compatibles avec VoxelScan ?",
+          a: "VoxelScan nécessite un capteur LiDAR. Appareils compatibles : iPhone 12 Pro, 12 Pro Max, 13 Pro, 13 Pro Max, 14 Pro, 14 Pro Max, 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, et iPad Pro 2020 ou ultérieur. iOS 16.0 ou ultérieur requis.",
+        },
+        {
+          q: "Pourquoi mon scan est-il incomplet ou présente des trous ?",
+          a: "Les trous apparaissent généralement lorsque les surfaces n'ont pas été capturées sous tous les angles. Essayez de scanner plus lentement, rapprochez-vous des surfaces réfléchissantes ou sombres, et assurez-vous d'avoir un bon éclairage. Évitez de scanner les miroirs, le verre ou les métaux très polis car le LiDAR peut avoir des difficultés avec ces matériaux.",
+        },
+        {
+          q: "Comment exporter en STL pour l'impression 3D ?",
+          a: "Après avoir terminé un scan, ouvrez le scan dans la visionneuse, appuyez sur l'icône de partage en haut à droite, sélectionnez Exporter, choisissez le format STL, puis appuyez sur Exporter. Vous pouvez partager le fichier directement vers votre ordinateur via AirDrop, Fichiers ou email.",
+        },
+        {
+          q: "Qu'est-ce que le format USDZ et comment l'utiliser ?",
+          a: "USDZ est le format de réalité augmentée d'Apple. Exportez un scan en USDZ et partagez-le via Messages, Mail ou AirDrop. Le destinataire peut l'ouvrir sur n'importe quel appareil Apple pour visualiser le modèle 3D en AR avec AR Quick Look — aucune application requise.",
+        },
+        {
+          q: "Mon scan prend trop de temps, que puis-je faire ?",
+          a: "Le temps de scan dépend de la complexité et de la taille de l'objet. Pour des scans plus rapides : utilisez le mode Objet pour les petits éléments, gardez un rythme régulier (ni trop rapide, ni trop lent), et assurez-vous d'avoir un éclairage adéquat. La plupart des scans d'objets se terminent en 1 à 3 minutes.",
+        },
+        {
+          q: "Puis-je modifier ou nettoyer mes scans ?",
+          a: "VoxelScan se concentre sur la capture de scans de haute qualité. Pour l'édition de maillage, importez votre export OBJ ou PLY dans Blender (gratuit), Meshmixer (gratuit) ou ZBrush. Pour le nettoyage en vue de l'impression 3D, MeshLab et Meshmixer fonctionnent bien.",
+        },
+        {
+          q: "Mes données de scan sont-elles téléchargées sur un serveur ?",
+          a: "Non. Tout le traitement des scans s'effectue entièrement sur votre appareil. Nous ne téléchargeons jamais de données LiDAR, d'images de caméra ou de modèles 3D vers un serveur. Vos scans sont stockés localement et entièrement sous votre contrôle.",
+        },
+        {
+          q: "L'application plante pendant le scan, que dois-je faire ?",
+          a: "Essayez : (1) Redémarrer votre iPhone, (2) Vérifier qu'iOS est à jour, (3) Fermer les autres applications pour libérer de la RAM avant de scanner, (4) Pour les scans complexes, assurez-vous que votre appareil dispose d'au moins 500 Mo de stockage libre. Si les plantages persistent, contactez-nous avec votre modèle d'appareil et votre version iOS.",
+        },
+      ],
+      stillNeedHelp: "Vous ne trouvez toujours pas ce dont vous avez besoin ?",
+      contactBtn: "Contacter le support",
+    },
   },
 
   es: {
@@ -655,6 +915,136 @@ export const translations = {
       },
       copyright: "© 2026 Nextechia. Todos los derechos reservados.",
       madeWith: "Hecho con LiDAR y amor para la comunidad 3D.",
+    },
+    privacy: {
+      metaTitle: "Política de privacidad — VoxelScan",
+      metaDesc: "Política de privacidad de VoxelScan. Aprende cómo manejamos tus datos.",
+      backToHome: "← Volver al inicio",
+      title: "Política de privacidad",
+      lastUpdated: "Última actualización: 9 de abril de 2026",
+      s1: {
+        title: "1. Introducción",
+        body: 'Nextechia ("nosotros", "nuestro" o "nos") opera la aplicación móvil VoxelScan (la "Aplicación"). Esta Política de Privacidad explica cómo recopilamos, usamos, divulgamos y protegemos tu información cuando usas nuestra Aplicación. Por favor, lee esta política cuidadosamente. Si no estás de acuerdo con sus términos, deja de usar la Aplicación.',
+      },
+      s2: {
+        title: "2. Información que recopilamos",
+        intro:
+          "VoxelScan está diseñado priorizando la privacidad. La Aplicación procesa los datos de escaneo 3D exclusivamente en tu dispositivo usando los frameworks ARKit y LiDAR de Apple. No subimos datos de escaneo a ningún servidor.",
+        h1: "2.1 Datos procesados localmente (nunca subidos)",
+        list1: [
+          "Datos de profundidad LiDAR y nube de puntos 3D",
+          "Fotogramas de cámara durante las sesiones de escaneo",
+          "Geometría y topología de la malla 3D",
+          "Archivos de modelos 3D exportados (almacenados en tu dispositivo)",
+        ],
+        h2: "2.2 Datos analíticos (anónimos)",
+        list2: [
+          "Informes de fallos y datos de diagnóstico vía el sistema integrado de Apple (si está habilitado en los ajustes de iOS)",
+          "Estadísticas de uso anónimas (recuentos de uso de funciones, duración de sesiones)",
+          "Modelo de dispositivo y versión de iOS para fines de compatibilidad",
+        ],
+        outro:
+          "No se recopilan identificadores personales. Los datos analíticos se anonimizan antes de la transmisión y no pueden rastrearse hasta usuarios individuales.",
+      },
+      s3: {
+        title: "3. Acceso a cámara y LiDAR",
+        body: "VoxelScan requiere acceso a la cámara y al sensor LiDAR de tu dispositivo para proporcionar la funcionalidad de escaneo 3D. Los datos de cámara y LiDAR se procesan en tiempo real en tu dispositivo y nunca se transmiten a nuestros servidores. Puedes revocar el acceso a la cámara en cualquier momento en Ajustes de iOS > VoxelScan > Cámara.",
+      },
+      s4: {
+        title: "4. Almacenamiento de datos",
+        body: "Todos los archivos y modelos de escaneo 3D se almacenan localmente en tu dispositivo. VoxelScan no usa almacenamiento en la nube. Tienes control total sobre tus archivos de escaneo a través de la app Archivos de iOS y mediante la funcionalidad de exportación dentro de VoxelScan.",
+      },
+      s5: {
+        title: "5. Servicios de terceros",
+        intro:
+          "VoxelScan utiliza los siguientes frameworks de Apple que pueden estar sujetos a las políticas de privacidad de Apple:",
+        list: [
+          "ARKit — Procesamiento de realidad aumentada",
+          "SceneKit — Renderizado 3D",
+          "Metal — Computación acelerada por GPU",
+          "StoreKit — Compras integradas (si aplica)",
+        ],
+        outro:
+          "No compartimos datos con plataformas de análisis de terceros, redes publicitarias ni intermediarios de datos.",
+      },
+      s6: {
+        title: "6. Privacidad de los niños",
+        body: "VoxelScan no recopila a sabiendas información personal de niños menores de 13 años. La Aplicación tiene una clasificación de 4+ en la App Store y no contiene funciones de contenido generado por usuarios, funciones sociales ni recopilación de datos dirigida a niños.",
+      },
+      s7: {
+        title: "7. Tus derechos",
+        intro:
+          "Dado que VoxelScan procesa todos los datos localmente en tu dispositivo y solo recopila datos analíticos anonimizados, tus derechos incluyen:",
+        list: [
+          "Revocar el acceso a cámara/LiDAR en cualquier momento vía Ajustes de iOS",
+          "Optar por no participar en análisis vía Ajustes de iOS > Privacidad > Análisis y mejoras",
+          "Eliminar todos los archivos de escaneo a través de la app o Archivos de iOS",
+          "Desinstalar la Aplicación para eliminar todos los datos locales",
+        ],
+      },
+      s8: {
+        title: "8. Cambios a esta política",
+        body: 'Podemos actualizar esta Política de Privacidad periódicamente. Te notificaremos los cambios significativos a través de un aviso en la app o actualizando la fecha de "Última actualización" arriba. El uso continuado de la Aplicación tras los cambios constituye la aceptación de la política actualizada.',
+      },
+      s9: {
+        title: "9. Contáctanos",
+        body: "Para preguntas o inquietudes relacionadas con la privacidad, contáctanos en:",
+        company: "Nextechia",
+        emailLabel: "Email:",
+      },
+    },
+    support: {
+      metaTitle: "Soporte — VoxelScan",
+      metaDesc: "Obtén ayuda con VoxelScan. Contacta soporte, preguntas frecuentes y solución de problemas.",
+      backToHome: "← Volver al inicio",
+      title: "Soporte",
+      description:
+        "¿Necesitas ayuda con VoxelScan? Estamos aquí para ti. Consulta la sección de preguntas frecuentes a continuación o contáctanos directamente.",
+      emailTitle: "Soporte por email",
+      emailResponse: "Respuesta en 24 horas",
+      faqTitle: "Preguntas frecuentes",
+      faqSubtitle: "Respuestas a preguntas comunes",
+      faqInstant: "Respuestas instantáneas",
+      githubTitle: "Issues de GitHub",
+      githubLink: "Reportar un error",
+      githubSubtitle: "Para problemas técnicos",
+      faqHeading: "Preguntas frecuentes",
+      faqs: [
+        {
+          q: "¿Qué dispositivos son compatibles con VoxelScan?",
+          a: "VoxelScan requiere un sensor LiDAR. Dispositivos compatibles: iPhone 12 Pro, 12 Pro Max, 13 Pro, 13 Pro Max, 14 Pro, 14 Pro Max, 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, y iPad Pro 2020 o posterior. Se requiere iOS 16.0 o posterior.",
+        },
+        {
+          q: "¿Por qué mi escaneo está incompleto o tiene huecos?",
+          a: "Los huecos suelen aparecer cuando las superficies no se capturaron desde todos los ángulos. Intenta escanear más despacio, acércate a las superficies reflectantes u oscuras, y asegúrate de tener buena iluminación. Evita escanear espejos, vidrio o metales muy pulidos, ya que el LiDAR puede tener dificultades con estos materiales.",
+        },
+        {
+          q: "¿Cómo exporto a STL para impresión 3D?",
+          a: "Después de completar un escaneo, abre el escaneo en el visor, toca el icono de Compartir en la esquina superior derecha, selecciona Exportar, elige el formato STL y luego toca Exportar. Puedes compartir el archivo directamente a tu computadora vía AirDrop, Archivos o email.",
+        },
+        {
+          q: "¿Qué es el formato USDZ y cómo lo uso?",
+          a: "USDZ es el formato de realidad aumentada de Apple. Exporta un escaneo como USDZ y compártelo vía Mensajes, Mail o AirDrop. El destinatario puede abrirlo en cualquier dispositivo Apple para ver el modelo 3D en AR usando AR Quick Look — sin necesidad de aplicación.",
+        },
+        {
+          q: "Mi escaneo está tardando mucho, ¿qué puedo hacer?",
+          a: "El tiempo de escaneo depende de la complejidad y el tamaño del objeto. Para escaneos más rápidos: usa el modo Objeto para elementos pequeños, mantén un ritmo constante (ni muy rápido, ni muy lento) y asegúrate de tener iluminación adecuada. La mayoría de los escaneos de objetos se completan en 1-3 minutos.",
+        },
+        {
+          q: "¿Puedo editar o limpiar mis escaneos?",
+          a: "VoxelScan se centra en capturar escaneos de alta calidad. Para edición de mallas, importa tu exportación OBJ o PLY a Blender (gratis), Meshmixer (gratis) o ZBrush. Para la limpieza para impresión 3D, MeshLab y Meshmixer funcionan bien.",
+        },
+        {
+          q: "¿Mis datos de escaneo se suben a algún servidor?",
+          a: "No. Todo el procesamiento de escaneo ocurre completamente en tu dispositivo. Nunca subimos datos LiDAR, fotogramas de cámara ni modelos 3D a ningún servidor. Tus escaneos se almacenan localmente y están totalmente bajo tu control.",
+        },
+        {
+          q: "La app se cierra durante el escaneo, ¿qué debo hacer?",
+          a: "Intenta: (1) Reiniciar tu iPhone, (2) Asegurarte de que iOS esté actualizado, (3) Cerrar otras apps para liberar RAM antes de escanear, (4) Para escaneos complejos, asegúrate de que tu dispositivo tenga al menos 500 MB de almacenamiento libre. Si los cierres persisten, contáctanos con el modelo de tu dispositivo y la versión de iOS.",
+        },
+      ],
+      stillNeedHelp: "¿Aún no encuentras lo que necesitas?",
+      contactBtn: "Contactar soporte",
     },
   },
 };

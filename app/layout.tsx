@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LanguageProvider } from "@/lib/LanguageContext";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://voxelscan.app"),
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
     "3D model app",
     "iOS LiDAR",
     "iPhone Pro scanner",
+    "scanner 3D",
+    "escáner 3D",
   ],
   authors: [{ name: "Nextechia" }],
   creator: "Nextechia",
@@ -37,6 +40,7 @@ export const metadata: Metadata = {
       },
     ],
     locale: "en_US",
+    alternateLocale: ["fr_FR", "es_ES"],
     type: "website",
   },
   twitter: {
@@ -73,6 +77,7 @@ const structuredData = {
     "Professional 3D LiDAR Scanner for iPhone. Capture objects and rooms, export to USDZ, OBJ, STL, PLY.",
   operatingSystem: "iOS 16.0+",
   applicationCategory: "UtilitiesApplication",
+  inLanguage: ["en", "fr", "es"],
   offers: {
     "@type": "Offer",
     price: "0",
@@ -89,20 +94,27 @@ const structuredData = {
   },
 };
 
+// Inline script that runs BEFORE React hydrates. Sets <html lang> from localStorage
+// or browser preference so screen readers and CSS see the correct language immediately.
+const noFlashScript = `(function(){try{var s=localStorage.getItem('voxelscan-lang');if(!s){var b=(navigator.language||'en').toLowerCase().split('-')[0];if(b==='fr'||b==='es')s=b;else s='en';}if(['en','fr','es'].indexOf(s)!==-1){document.documentElement.lang=s;document.documentElement.setAttribute('data-lang',s);}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
-      <body className="bg-[#0A0A0F] text-white antialiased">{children}</body>
+      <body className="bg-[#0A0A0F] text-white antialiased">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }
