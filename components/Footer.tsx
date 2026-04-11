@@ -7,7 +7,7 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="py-16 px-6 border-t border-white/5">
+    <footer className="py-16 px-6 relative" style={{ borderTop: "1px solid transparent", backgroundImage: "linear-gradient(#0A0A0F, #0A0A0F), linear-gradient(90deg, transparent, rgba(0,212,255,0.2), rgba(123,47,255,0.2), transparent)", backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" }}>
       <div className="mx-auto max-w-6xl">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}

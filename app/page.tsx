@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { StatsStrip } from "@/components/StatsStrip";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 import { ScanModesSection } from "@/components/ScanModesSection";
@@ -15,6 +16,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#0A0A0F] text-white overflow-x-hidden">
       <Navbar />
       <HeroSection />
+      <StatsStrip />
       <FeaturesSection />
       <HowItWorksSection />
       <ScanModesSection />
