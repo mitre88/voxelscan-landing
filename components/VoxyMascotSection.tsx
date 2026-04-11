@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatedSection } from "./AnimatedSection";
+import { useLanguage } from "@/lib/LanguageContext";
 
 function VoxyAnimation() {
   return (
@@ -106,6 +107,8 @@ function VoxyAnimation() {
 }
 
 export function VoxyMascotSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-32 px-6 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -126,24 +129,19 @@ export function VoxyMascotSection() {
 
             <AnimatedSection direction="right">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-                <span className="text-sm text-cyan-400 font-medium">Meet your companion</span>
+                <span className="text-sm text-cyan-400 font-medium">{t.voxy.badge}</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
-                Say hello to{" "}
-                <span className="gradient-text">Voxy.</span>
+                {t.voxy.heading1}{" "}
+                <span className="gradient-text">{t.voxy.heading2}</span>
               </h2>
 
-              <p className="text-gray-400 leading-relaxed mb-4">
-                Voxy is your kawaii voxel cube companion — an isometric little buddy who lives inside VoxelScan. He has a scanning beam eye that shoots cyan laser pulses, always ready to help you capture the world in 3D.
-              </p>
-
-              <p className="text-gray-400 leading-relaxed mb-6">
-                Voxy cheers you on during long scans, celebrates when you export a perfect model, and gives you tips when you need them. He is part guide, part cheerleader, part scanning wizard.
-              </p>
+              <p className="text-gray-400 leading-relaxed mb-4">{t.voxy.p1}</p>
+              <p className="text-gray-400 leading-relaxed mb-6">{t.voxy.p2}</p>
 
               <div className="flex flex-wrap gap-3">
-                {["Idle breathing", "Happy bounce", "Scan beam", "Thinking mode", "Excited spin"].map((mood) => (
+                {t.voxy.moods.map((mood) => (
                   <span key={mood} className="px-3 py-1 rounded-full text-xs font-medium bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">
                     {mood}
                   </span>

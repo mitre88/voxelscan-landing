@@ -1,25 +1,28 @@
 "use client";
 
 import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSection";
+import { useLanguage } from "@/lib/LanguageContext";
 
 const devices = [
-  { name: "iPhone 12 Pro", year: "2020", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 12 Pro Max", year: "2020", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 13 Pro", year: "2021", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 13 Pro Max", year: "2021", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 14 Pro", year: "2022", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 14 Pro Max", year: "2022", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 15 Pro", year: "2023", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 15 Pro Max", year: "2023", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 16 Pro", year: "2024", supported: true, note: "LiDAR Scanner" },
-  { name: "iPhone 16 Pro Max", year: "2024", supported: true, note: "LiDAR Scanner" },
-  { name: "iPad Pro 2020 (11\")", year: "2020", supported: true, note: "LiDAR Scanner" },
-  { name: "iPad Pro 2020 (12.9\")", year: "2020", supported: true, note: "LiDAR Scanner" },
-  { name: "iPad Pro 2021+", year: "2021+", supported: true, note: "LiDAR Scanner" },
-  { name: "iPad Pro M4", year: "2024", supported: true, note: "Ultra Thin + LiDAR" },
+  { name: "iPhone 12 Pro", year: "2020", note: "LiDAR Scanner" },
+  { name: "iPhone 12 Pro Max", year: "2020", note: "LiDAR Scanner" },
+  { name: "iPhone 13 Pro", year: "2021", note: "LiDAR Scanner" },
+  { name: "iPhone 13 Pro Max", year: "2021", note: "LiDAR Scanner" },
+  { name: "iPhone 14 Pro", year: "2022", note: "LiDAR Scanner" },
+  { name: "iPhone 14 Pro Max", year: "2022", note: "LiDAR Scanner" },
+  { name: "iPhone 15 Pro", year: "2023", note: "LiDAR Scanner" },
+  { name: "iPhone 15 Pro Max", year: "2023", note: "LiDAR Scanner" },
+  { name: "iPhone 16 Pro", year: "2024", note: "LiDAR Scanner" },
+  { name: "iPhone 16 Pro Max", year: "2024", note: "LiDAR Scanner" },
+  { name: 'iPad Pro 2020 (11")', year: "2020", note: "LiDAR Scanner" },
+  { name: 'iPad Pro 2020 (12.9")', year: "2020", note: "LiDAR Scanner" },
+  { name: "iPad Pro 2021+", year: "2021+", note: "LiDAR Scanner" },
+  { name: "iPad Pro M4", year: "2024", note: "Ultra Thin + LiDAR" },
 ];
 
 export function CompatibilitySection() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-32 px-6 relative" id="compatibility">
       <div className="section-divider mb-32" />
@@ -27,14 +30,14 @@ export function CompatibilitySection() {
       <div className="mx-auto max-w-6xl">
         <AnimatedSection className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-            <span className="text-sm text-purple-400 font-medium">Device requirements</span>
+            <span className="text-sm text-purple-400 font-medium">{t.compatibility.badge}</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            LiDAR-equipped{" "}
-            <span className="gradient-text">devices only.</span>
+            {t.compatibility.heading1}{" "}
+            <span className="gradient-text">{t.compatibility.heading2}</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            VoxelScan requires a LiDAR sensor for professional 3D scanning. Available exclusively on iPhone Pro and iPad Pro models.
+            {t.compatibility.description}
           </p>
         </AnimatedSection>
 
@@ -49,14 +52,12 @@ export function CompatibilitySection() {
               </svg>
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-white mb-1">Minimum Requirements</h3>
-              <p className="text-gray-400 text-sm">
-                iPhone 12 Pro or later / iPad Pro 2020 or later — iOS 16.0+ required — LiDAR sensor mandatory for scanning
-              </p>
+              <h3 className="font-bold text-white mb-1">{t.compatibility.requirementsTitle}</h3>
+              <p className="text-gray-400 text-sm">{t.compatibility.requirementsDesc}</p>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-xl"
               style={{ background: "rgba(0, 212, 255, 0.08)", border: "1px solid rgba(0, 212, 255, 0.15)" }}>
-              <span className="text-cyan-400 font-bold text-sm">Free Download</span>
+              <span className="text-cyan-400 font-bold text-sm">{t.compatibility.freeDownload}</span>
             </div>
           </div>
         </AnimatedSection>

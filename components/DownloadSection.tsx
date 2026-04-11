@@ -2,8 +2,11 @@
 
 import { AnimatedSection } from "./AnimatedSection";
 import Image from "next/image";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export function DownloadSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-32 px-6 relative" id="download">
       <div className="section-divider mb-32" />
@@ -36,12 +39,12 @@ export function DownloadSection() {
               </div>
 
               <h2 className="text-4xl sm:text-5xl font-extrabold mb-4">
-                Start scanning{" "}
-                <span className="gradient-text">today.</span>
+                {t.download.heading1}{" "}
+                <span className="gradient-text">{t.download.heading2}</span>
               </h2>
 
               <p className="text-gray-400 text-lg mb-8 max-w-xl mx-auto">
-                Download VoxelScan free. No subscription, no watermarks, no gimmicks. Just professional 3D scanning on the device in your pocket.
+                {t.download.description}
               </p>
 
               {/* App Store badge */}
@@ -54,7 +57,7 @@ export function DownloadSection() {
                 >
                   <Image
                     src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                    alt="Download on the App Store"
+                    alt={t.download.appStoreAlt}
                     width={200}
                     height={67}
                     className="h-16 w-auto"
@@ -68,27 +71,27 @@ export function DownloadSection() {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                     <path d="M9 12L11 14L15 10M12 2L14.5 7H20L15.5 10.5L17.5 16L12 12.5L6.5 16L8.5 10.5L4 7H9.5L12 2Z" stroke="#00D4FF" strokeWidth="1.5" strokeLinejoin="round"/>
                   </svg>
-                  <span>4.9 App Store</span>
+                  <span>{t.download.stat1}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                     <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#7B2FFF" strokeWidth="1.5"/>
                   </svg>
-                  <span>iOS 16.0+</span>
+                  <span>{t.download.stat2}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="3" width="18" height="18" rx="3" stroke="#00D4FF" strokeWidth="1.5"/>
                     <path d="M9 12L11 14L15 10" stroke="#00D4FF" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
-                  <span>Free — no subscription</span>
+                  <span>{t.download.stat3}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="10" stroke="#7B2FFF" strokeWidth="1.5"/>
                     <path d="M9 12L11 14L15 10" stroke="#7B2FFF" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
-                  <span>5 languages</span>
+                  <span>{t.download.stat4}</span>
                 </div>
               </div>
             </div>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { MeshBackground } from "./MeshBackground";
+import { useLanguage } from "@/lib/LanguageContext";
 
 function PhoneMockup() {
   return (
@@ -112,6 +113,8 @@ function PhoneMockup() {
 }
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
       <MeshBackground />
@@ -127,7 +130,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6"
             >
               <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-sm text-cyan-400 font-medium">Powered by LiDAR + ARKit + Metal</span>
+              <span className="text-sm text-cyan-400 font-medium">{t.hero.badge}</span>
             </motion.div>
 
             <motion.h1
@@ -136,9 +139,9 @@ export function HeroSection() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6"
             >
-              Your iPhone
+              {t.hero.headline1}
               <br />
-              <span className="gradient-text">is a 3D Scanner.</span>
+              <span className="gradient-text">{t.hero.headline2}</span>
             </motion.h1>
 
             <motion.p
@@ -147,7 +150,7 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-xl text-gray-400 leading-relaxed mb-8 max-w-lg"
             >
-              Professional-grade 3D scanning in your pocket. Capture any object or room with LiDAR precision and export to USDZ, OBJ, STL, PLY — no hardware required.
+              {t.hero.description}
             </motion.p>
 
             <motion.div
@@ -160,13 +163,13 @@ export function HeroSection() {
                 href="#download"
                 className="btn-primary px-8 py-4 rounded-2xl font-bold text-white text-lg"
               >
-                Download Free
+                {t.hero.downloadFree}
               </a>
               <a
                 href="#features"
                 className="px-8 py-4 rounded-2xl font-semibold text-white/70 hover:text-white transition-colors border border-white/10 hover:border-white/20"
               >
-                See Features
+                {t.hero.seeFeatures}
               </a>
             </motion.div>
 
@@ -178,9 +181,9 @@ export function HeroSection() {
               className="flex items-center gap-8"
             >
               {[
-                { value: "4.9", label: "App Store" },
-                { value: "4+", label: "Export formats" },
-                { value: "5", label: "Languages" },
+                { value: "4.9", label: t.hero.statAppStore },
+                { value: "4+", label: t.hero.statExport },
+                { value: "5", label: t.hero.statLanguages },
               ].map((stat) => (
                 <div key={stat.label}>
                   <div className="text-2xl font-bold gradient-text-cyan-blue">{stat.value}</div>

@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSection";
+import { useLanguage } from "@/lib/LanguageContext";
+import { ReactNode } from "react";
 
-const formats = [
+const formatMeta: { ext: string; color: string; useCases: string[]; icon: ReactNode }[] = [
   {
     ext: "USDZ",
-    name: "Apple AR Format",
     color: "#00D4FF",
-    description: "The native Apple AR format. Share directly to Messages, Mail, or AR Quick Look. Opens in any Apple device instantly.",
     useCases: ["AR Quick Look", "iOS Share", "Reality Composer"],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
@@ -18,9 +18,7 @@ const formats = [
   },
   {
     ext: "OBJ",
-    name: "Universal 3D",
     color: "#7B2FFF",
-    description: "Industry-standard 3D format. Import into Blender, Maya, Cinema 4D, ZBrush, or any professional 3D software.",
     useCases: ["Blender", "Maya", "Cinema 4D"],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
@@ -31,9 +29,7 @@ const formats = [
   },
   {
     ext: "STL",
-    name: "3D Printing",
     color: "#0040FF",
-    description: "The gold standard for 3D printing. Send directly to your slicer software — Bambu Studio, Cura, PrusaSlicer — and print.",
     useCases: ["Bambu Studio", "Cura", "PrusaSlicer"],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
@@ -45,13 +41,11 @@ const formats = [
   },
   {
     ext: "PLY",
-    name: "Point Cloud",
     color: "#FF6B35",
-    description: "Full point cloud with color data. Ideal for research, scientific visualization, photogrammetry pipelines, and GIS tools.",
     useCases: ["MeshLab", "CloudCompare", "Research"],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-        {[[5,5],[12,3],[19,5],[7,12],[12,10],[17,12],[5,19],[12,21],[19,19]].map(([cx,cy], i) => (
+        {([[5,5],[12,3],[19,5],[7,12],[12,10],[17,12],[5,19],[12,21],[19,19]] as [number,number][]).map(([cx,cy], i) => (
           <circle key={i} cx={cx} cy={cy} r="1.5" fill="#FF6B35" fillOpacity={0.6 + i * 0.04}/>
         ))}
       </svg>
@@ -60,6 +54,8 @@ const formats = [
 ];
 
 export function ExportFormatsSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-32 px-6 relative" id="export">
       <div className="section-divider mb-32" />
@@ -67,51 +63,54 @@ export function ExportFormatsSection() {
       <div className="mx-auto max-w-6xl">
         <AnimatedSection className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-            <span className="text-sm text-cyan-400 font-medium">4 export formats</span>
+            <span className="text-sm text-cyan-400 font-medium">{t.exportFormats.badge}</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            Export to{" "}
-            <span className="gradient-text">any workflow.</span>
+            {t.exportFormats.heading1}{" "}
+            <span className="gradient-text">{t.exportFormats.heading2}</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            VoxelScan speaks every 3D language. Print, render, animate, or publish in AR — your scan works everywhere.
+            {t.exportFormats.description}
           </p>
         </AnimatedSection>
 
         <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {formats.map((fmt, i) => (
-            <StaggerItem key={i}>
-              <div className="glass glass-hover rounded-2xl p-6 h-full relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 opacity-10 pointer-events-none"
-                  style={{ background: `radial-gradient(circle, ${fmt.color}, transparent 70%)` }} />
+          {t.exportFormats.formats.map((fmt, i) => {
+            const meta = formatMeta[i];
+            return (
+              <StaggerItem key={i}>
+                <div className="glass glass-hover rounded-2xl p-6 h-full relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 opacity-10 pointer-events-none"
+                    style={{ background: `radial-gradient(circle, ${meta.color}, transparent 70%)` }} />
 
-                <div className="relative">
-                  <div className="mb-4">{fmt.icon}</div>
+                  <div className="relative">
+                    <div className="mb-4">{meta.icon}</div>
 
-                  <div className="inline-block px-3 py-1 rounded-lg text-sm font-black mb-2"
-                    style={{
-                      background: `${fmt.color}15`,
-                      color: fmt.color,
-                      border: `1px solid ${fmt.color}30`,
-                    }}>
-                    .{fmt.ext}
-                  </div>
+                    <div className="inline-block px-3 py-1 rounded-lg text-sm font-black mb-2"
+                      style={{
+                        background: `${meta.color}15`,
+                        color: meta.color,
+                        border: `1px solid ${meta.color}30`,
+                      }}>
+                      .{meta.ext}
+                    </div>
 
-                  <h3 className="text-base font-bold text-white mb-2">{fmt.name}</h3>
-                  <p className="text-gray-500 text-xs leading-relaxed mb-4">{fmt.description}</p>
+                    <h3 className="text-base font-bold text-white mb-2">{fmt.name}</h3>
+                    <p className="text-gray-500 text-xs leading-relaxed mb-4">{fmt.description}</p>
 
-                  <div className="space-y-1">
-                    {fmt.useCases.map((uc, j) => (
-                      <div key={j} className="flex items-center gap-2 text-xs text-gray-400">
-                        <div className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: fmt.color }} />
-                        {uc}
-                      </div>
-                    ))}
+                    <div className="space-y-1">
+                      {meta.useCases.map((uc, j) => (
+                        <div key={j} className="flex items-center gap-2 text-xs text-gray-400">
+                          <div className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: meta.color }} />
+                          {uc}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </StaggerItem>
-          ))}
+              </StaggerItem>
+            );
+          })}
         </StaggerContainer>
       </div>
     </section>

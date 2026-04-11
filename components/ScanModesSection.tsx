@@ -1,21 +1,25 @@
 "use client";
 
 import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSection";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export function ScanModesSection() {
+  const { t } = useLanguage();
+  const { objectMode, roomMode } = t.scanModes;
+
   return (
     <section className="py-32 px-6 relative">
       <div className="mx-auto max-w-6xl">
         <AnimatedSection className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-            <span className="text-sm text-cyan-400 font-medium">Scan modes</span>
+            <span className="text-sm text-cyan-400 font-medium">{t.scanModes.badge}</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            Built for every{" "}
-            <span className="gradient-text">scanning need.</span>
+            {t.scanModes.heading1}{" "}
+            <span className="gradient-text">{t.scanModes.heading2}</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Two specialized modes, each optimized for its environment and use case.
+            {t.scanModes.description}
           </p>
         </AnimatedSection>
 
@@ -23,7 +27,6 @@ export function ScanModesSection() {
           {/* Object Mode */}
           <StaggerItem>
             <div className="glass glass-hover rounded-3xl p-8 h-full relative overflow-hidden">
-              {/* Background accent */}
               <div className="absolute top-0 right-0 w-48 h-48 opacity-10 pointer-events-none"
                 style={{ background: "radial-gradient(circle, #00D4FF, transparent 70%)" }} />
 
@@ -37,22 +40,15 @@ export function ScanModesSection() {
                     </svg>
                   </div>
                   <div>
-                    <span className="text-xs text-cyan-400 font-medium uppercase tracking-wider">Mode 1</span>
-                    <h3 className="text-xl font-bold text-white">Object Mode</h3>
+                    <span className="text-xs text-cyan-400 font-medium uppercase tracking-wider">{objectMode.badge}</span>
+                    <h3 className="text-xl font-bold text-white">{objectMode.title}</h3>
                   </div>
                 </div>
 
-                <p className="text-gray-400 mb-6 leading-relaxed">
-                  Precision scanning for individual objects. Perfect for artifacts, products, furniture, sculptures, and anything you can walk around. Captures fine detail with full 360° coverage.
-                </p>
+                <p className="text-gray-400 mb-6 leading-relaxed">{objectMode.description}</p>
 
                 <ul className="space-y-3">
-                  {[
-                    "High-density point cloud up to 1M points",
-                    "Auto-cropping to isolate the subject",
-                    "Texture capture for realistic materials",
-                    "Export-ready for 3D printing (STL/OBJ)",
-                  ].map((item, i) => (
+                  {objectMode.features.map((item, i) => (
                     <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
                       <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0" />
                       {item}
@@ -61,11 +57,11 @@ export function ScanModesSection() {
                 </ul>
 
                 <div className="mt-6 pt-6 border-t border-white/5">
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <span>Best for:</span>
-                    <span className="px-2 py-1 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">3D Printing</span>
-                    <span className="px-2 py-1 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">AR/VR</span>
-                    <span className="px-2 py-1 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Design</span>
+                  <div className="flex items-center gap-2 text-xs text-gray-500 flex-wrap">
+                    <span>{objectMode.bestFor}</span>
+                    {objectMode.tags.map((tag) => (
+                      <span key={tag} className="px-2 py-1 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">{tag}</span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -75,7 +71,6 @@ export function ScanModesSection() {
           {/* Room Mode */}
           <StaggerItem>
             <div className="glass glass-hover rounded-3xl p-8 h-full relative overflow-hidden">
-              {/* Background accent */}
               <div className="absolute top-0 right-0 w-48 h-48 opacity-10 pointer-events-none"
                 style={{ background: "radial-gradient(circle, #7B2FFF, transparent 70%)" }} />
 
@@ -89,22 +84,15 @@ export function ScanModesSection() {
                     </svg>
                   </div>
                   <div>
-                    <span className="text-xs text-purple-400 font-medium uppercase tracking-wider">Mode 2</span>
-                    <h3 className="text-xl font-bold text-white">Room Mode</h3>
+                    <span className="text-xs text-purple-400 font-medium uppercase tracking-wider">{roomMode.badge}</span>
+                    <h3 className="text-xl font-bold text-white">{roomMode.title}</h3>
                   </div>
                 </div>
 
-                <p className="text-gray-400 mb-6 leading-relaxed">
-                  Full-space capture for interior environments. Scan entire rooms, offices, and buildings. Get accurate floor plans, ceiling heights, and spatial measurements — all in 3D.
-                </p>
+                <p className="text-gray-400 mb-6 leading-relaxed">{roomMode.description}</p>
 
                 <ul className="space-y-3">
-                  {[
-                    "Full room capture with wall detection",
-                    "Accurate spatial measurements",
-                    "Floor plan extraction",
-                    "Export for BIM and architectural tools",
-                  ].map((item, i) => (
+                  {roomMode.features.map((item, i) => (
                     <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
                       <div className="w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0" />
                       {item}
@@ -113,11 +101,11 @@ export function ScanModesSection() {
                 </ul>
 
                 <div className="mt-6 pt-6 border-t border-white/5">
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <span>Best for:</span>
-                    <span className="px-2 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">Architecture</span>
-                    <span className="px-2 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">Real Estate</span>
-                    <span className="px-2 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">Interior Design</span>
+                  <div className="flex items-center gap-2 text-xs text-gray-500 flex-wrap">
+                    <span>{roomMode.bestFor}</span>
+                    {roomMode.tags.map((tag) => (
+                      <span key={tag} className="px-2 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">{tag}</span>
+                    ))}
                   </div>
                 </div>
               </div>

@@ -1,33 +1,11 @@
 "use client";
 
 import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSection";
+import { useLanguage } from "@/lib/LanguageContext";
 
-const testimonials = [
-  {
-    name: "Marcus Holden",
-    role: "3D Artist & Freelancer",
-    avatar: "MH",
-    color: "#00D4FF",
-    rating: 5,
-    text: "I used to spend 3+ hours photogrammetry scanning a single object. VoxelScan does it in 10 minutes with comparable quality. For quick client mockups, this is an absolute game changer. The OBJ exports import cleanly into Blender with zero cleanup.",
-  },
-  {
-    name: "Sofia Reyes",
-    role: "Interior Designer, Studio Lumière",
-    avatar: "SR",
-    color: "#7B2FFF",
-    rating: 5,
-    text: "Room mode is exactly what I needed. I scan client spaces on-site and have accurate measurements before I leave. My team pulls the USDZ files into our AR workflow to visualize furniture placement. We closed three contracts this month using VoxelScan presentations.",
-  },
-  {
-    name: "Dave Kowalski",
-    role: "3D Printing Hobbyist",
-    avatar: "DK",
-    color: "#0040FF",
-    rating: 5,
-    text: "Finally an app that actually exports print-ready STLs. I scanned my kid's Lego creations and they printed perfectly on the first try — no mesh errors, no weird artifacts. The STL quality from my iPhone 15 Pro is genuinely impressive. Worth every penny (it is free).",
-  },
-];
+const avatarColors = ["#00D4FF", "#7B2FFF", "#0040FF"];
+const avatarInitials = ["MH", "SR", "DK"];
+const ratings = [5, 5, 5];
 
 function StarIcon() {
   return (
@@ -38,6 +16,8 @@ function StarIcon() {
 }
 
 export function TestimonialsSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-32 px-6 relative">
       <div className="section-divider mb-32" />
@@ -45,48 +25,48 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-6xl">
         <AnimatedSection className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-            <span className="text-sm text-yellow-400 font-medium">4.9 on App Store</span>
+            <span className="text-sm text-yellow-400 font-medium">{t.testimonials.badge}</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            Real people.{" "}
-            <span className="gradient-text">Real scans.</span>
+            {t.testimonials.heading1}{" "}
+            <span className="gradient-text">{t.testimonials.heading2}</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            From professional studios to home workshops — VoxelScan is changing how people capture the physical world.
+            {t.testimonials.description}
           </p>
         </AnimatedSection>
 
         <StaggerContainer className="grid lg:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
+          {t.testimonials.items.map((testimonial, i) => (
             <StaggerItem key={i}>
               <div className="glass glass-hover rounded-2xl p-6 h-full flex flex-col relative overflow-hidden">
                 {/* Accent corner */}
                 <div className="absolute top-0 left-0 w-1 h-full rounded-l-2xl"
-                  style={{ background: `linear-gradient(to bottom, ${t.color}, transparent)` }} />
+                  style={{ background: `linear-gradient(to bottom, ${avatarColors[i]}, transparent)` }} />
 
                 <div className="flex items-center gap-3 mb-4 pl-2">
                   {/* Avatar */}
                   <div className="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
                     style={{
-                      background: `linear-gradient(135deg, ${t.color}40, ${t.color}20)`,
-                      border: `1px solid ${t.color}30`,
-                      color: t.color,
+                      background: `linear-gradient(135deg, ${avatarColors[i]}40, ${avatarColors[i]}20)`,
+                      border: `1px solid ${avatarColors[i]}30`,
+                      color: avatarColors[i],
                     }}>
-                    {t.avatar}
+                    {avatarInitials[i]}
                   </div>
                   <div>
-                    <div className="font-semibold text-white text-sm">{t.name}</div>
-                    <div className="text-xs text-gray-500">{t.role}</div>
+                    <div className="font-semibold text-white text-sm">{testimonial.name}</div>
+                    <div className="text-xs text-gray-500">{testimonial.role}</div>
                   </div>
                 </div>
 
                 {/* Stars */}
                 <div className="flex items-center gap-0.5 mb-4 pl-2">
-                  {Array.from({ length: t.rating }, (_, j) => <StarIcon key={j} />)}
+                  {Array.from({ length: ratings[i] }, (_, j) => <StarIcon key={j} />)}
                 </div>
 
                 <p className="text-gray-300 text-sm leading-relaxed flex-1 pl-2">
-                  &ldquo;{t.text}&rdquo;
+                  &ldquo;{testimonial.text}&rdquo;
                 </p>
               </div>
             </StaggerItem>

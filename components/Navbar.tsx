@@ -1,8 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useLanguage } from "@/lib/LanguageContext";
+import { Lang } from "@/lib/i18n";
+
+const LANGS: { code: Lang; label: string; flag: string }[] = [
+  { code: "en", label: "EN", flag: "🇬🇧" },
+  { code: "fr", label: "FR", flag: "🇫🇷" },
+  { code: "es", label: "ES", flag: "🇪🇸" },
+];
 
 export function Navbar() {
+  const { lang, setLang, t } = useLanguage();
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4">
       <div className="mx-auto max-w-6xl flex items-center justify-between">
@@ -31,18 +41,38 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-8 text-sm text-gray-400">
-          <a href="#features" className="hover:text-white transition-colors">Features</a>
-          <a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a>
-          <a href="#export" className="hover:text-white transition-colors">Export</a>
-          <a href="#compatibility" className="hover:text-white transition-colors">Compatibility</a>
+          <a href="#features" className="hover:text-white transition-colors">{t.nav.features}</a>
+          <a href="#how-it-works" className="hover:text-white transition-colors">{t.nav.howItWorks}</a>
+          <a href="#export" className="hover:text-white transition-colors">{t.nav.export}</a>
+          <a href="#compatibility" className="hover:text-white transition-colors">{t.nav.compatibility}</a>
         </div>
 
-        <a
-          href="#download"
-          className="btn-primary px-5 py-2 rounded-full text-sm font-semibold text-white"
-        >
-          Download Free
-        </a>
+        <div className="flex items-center gap-3">
+          {/* Language switcher */}
+          <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-xl glass">
+            {LANGS.map(({ code, label, flag }) => (
+              <button
+                key={code}
+                onClick={() => setLang(code)}
+                className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  lang === code
+                    ? "bg-cyan-400/20 text-cyan-400 border border-cyan-400/30"
+                    : "text-gray-500 hover:text-gray-300"
+                }`}
+              >
+                <span>{flag}</span>
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
+          <a
+            href="#download"
+            className="btn-primary px-5 py-2 rounded-full text-sm font-semibold text-white"
+          >
+            {t.nav.download}
+          </a>
+        </div>
       </div>
     </nav>
   );

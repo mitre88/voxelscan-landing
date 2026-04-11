@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="py-16 px-6 border-t border-white/5">
       <div className="mx-auto max-w-6xl">
@@ -18,10 +23,9 @@ export function Footer() {
               <span className="font-bold text-lg">VoxelScan</span>
             </div>
             <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
-              Turn your iPhone into a professional 3D scanner. Built with ARKit, LiDAR, and Metal for maximum precision.
+              {t.footer.brandDesc}
             </p>
             <div className="flex items-center gap-4 mt-5">
-              {/* Social links (placeholder) */}
               <a href="#" className="w-9 h-9 rounded-xl flex items-center justify-center glass hover:border-cyan-400/30 transition-all">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path d="M22 4C22 4 21.3 6.1 20 7.4C21.6 17.4 10.6 24.7 2 19C4.2 19.1 6.4 18.4 8 17C3 15.5 0.5 9.6 3 5C5.2 7.1 8.1 8.4 11 8.5C10.1 4.8 13.6 1.3 17.5 2.7C19.3 3.3 21 4 22 4Z" stroke="#8B8B8B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -45,22 +49,22 @@ export function Footer() {
 
           {/* App links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm">App</h4>
+            <h4 className="text-white font-semibold mb-4 text-sm">{t.footer.appTitle}</h4>
             <ul className="space-y-3 text-sm text-gray-500">
-              <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
-              <li><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
-              <li><a href="#export" className="hover:text-white transition-colors">Export Formats</a></li>
-              <li><a href="#compatibility" className="hover:text-white transition-colors">Compatibility</a></li>
-              <li><a href="#download" className="hover:text-white transition-colors">Download</a></li>
+              <li><a href="#features" className="hover:text-white transition-colors">{t.footer.links.features}</a></li>
+              <li><a href="#how-it-works" className="hover:text-white transition-colors">{t.footer.links.howItWorks}</a></li>
+              <li><a href="#export" className="hover:text-white transition-colors">{t.footer.links.exportFormats}</a></li>
+              <li><a href="#compatibility" className="hover:text-white transition-colors">{t.footer.links.compatibility}</a></li>
+              <li><a href="#download" className="hover:text-white transition-colors">{t.footer.links.download}</a></li>
             </ul>
           </div>
 
           {/* Legal */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm">Legal & Support</h4>
+            <h4 className="text-white font-semibold mb-4 text-sm">{t.footer.legalTitle}</h4>
             <ul className="space-y-3 text-sm text-gray-500">
-              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/support" className="hover:text-white transition-colors">Support</Link></li>
+              <li><Link href="/privacy" className="hover:text-white transition-colors">{t.footer.links.privacy}</Link></li>
+              <li><Link href="/support" className="hover:text-white transition-colors">{t.footer.links.support}</Link></li>
               <li>
                 <a href="mailto:support@nextechia.com" className="hover:text-white transition-colors">
                   support@nextechia.com
@@ -71,8 +75,8 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
-          <p>&copy; 2026 Nextechia. All rights reserved.</p>
-          <p>Made with LiDAR and love for the 3D community.</p>
+          <p>{t.footer.copyright}</p>
+          <p>{t.footer.madeWith}</p>
         </div>
       </div>
     </footer>

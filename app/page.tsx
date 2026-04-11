@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/lib/LanguageContext";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
@@ -12,18 +13,20 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0A0A0F] text-white overflow-x-hidden">
-      <Navbar />
-      <HeroSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <ScanModesSection />
-      <ExportFormatsSection />
-      <VoxyMascotSection />
-      <CompatibilitySection />
-      <TestimonialsSection />
-      <DownloadSection />
-      <Footer />
-    </main>
+    <LanguageProvider>
+      <main className="min-h-screen bg-[#0A0A0F] text-white overflow-x-hidden">
+        <Navbar />
+        <HeroSection />
+        <FeaturesSection />
+        <HowItWorksSection />
+        <ScanModesSection />
+        <ExportFormatsSection />
+        <VoxyMascotSection />
+        <CompatibilitySection />
+        <TestimonialsSection />
+        <DownloadSection />
+        <Footer />
+      </main>
+    </LanguageProvider>
   );
 }
