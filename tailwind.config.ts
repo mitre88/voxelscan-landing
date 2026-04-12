@@ -9,13 +9,12 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          "Inter",
-          "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
           "SF Pro Display",
-          "Segoe UI",
-          "Roboto",
+          "SF Pro Text",
+          "Helvetica Neue",
+          "system-ui",
           "sans-serif",
         ],
       },
