@@ -1,98 +1,83 @@
 "use client";
 
-import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSection";
+import { CheckCircle2, Info, Smartphone, Tablet } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
-
-const devices = [
-  { name: "iPhone 12 Pro", year: "2020", note: "LiDAR Scanner" },
-  { name: "iPhone 12 Pro Max", year: "2020", note: "LiDAR Scanner" },
-  { name: "iPhone 13 Pro", year: "2021", note: "LiDAR Scanner" },
-  { name: "iPhone 13 Pro Max", year: "2021", note: "LiDAR Scanner" },
-  { name: "iPhone 14 Pro", year: "2022", note: "LiDAR Scanner" },
-  { name: "iPhone 14 Pro Max", year: "2022", note: "LiDAR Scanner" },
-  { name: "iPhone 15 Pro", year: "2023", note: "LiDAR Scanner" },
-  { name: "iPhone 15 Pro Max", year: "2023", note: "LiDAR Scanner" },
-  { name: "iPhone 16 Pro", year: "2024", note: "LiDAR Scanner" },
-  { name: "iPhone 16 Pro Max", year: "2024", note: "LiDAR Scanner" },
-  { name: 'iPad Pro 2020 (11")', year: "2020", note: "LiDAR Scanner" },
-  { name: 'iPad Pro 2020 (12.9")', year: "2020", note: "LiDAR Scanner" },
-  { name: "iPad Pro 2021+", year: "2021+", note: "LiDAR Scanner" },
-  { name: "iPad Pro M4", year: "2024", note: "Ultra Thin + LiDAR" },
-];
 
 export function CompatibilitySection() {
   const { t } = useLanguage();
 
-  return (
-    <section className="py-32 px-6 relative" id="compatibility">
-      <div className="section-divider mb-32" />
+  const groupIcon = (idx: number) => {
+    if (idx === 0) return <Smartphone className="w-5 h-5 text-md-primary" aria-hidden="true" />;
+    return <Tablet className="w-5 h-5 text-md-secondary" aria-hidden="true" />;
+  };
 
-      <div className="mx-auto max-w-6xl">
-        <AnimatedSection className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-            <span className="text-sm text-purple-400 font-medium">{t.compatibility.badge}</span>
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            {t.compatibility.heading1}{" "}
-            <span className="gradient-text">{t.compatibility.heading2}</span>
+  return (
+    <section
+      id="compatibility"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-md-surface-low md-divider-t"
+    >
+      <div className="mx-auto max-w-7xl space-y-10">
+        <div className="max-w-3xl space-y-3">
+          <h2 className="md-section-title text-md-on-surface">
+            {t.compatibility.title}
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            {t.compatibility.description}
+          <p className="text-base sm:text-lg text-md-on-surface-variant leading-relaxed">
+            {t.compatibility.subtitle}
           </p>
-        </AnimatedSection>
+        </div>
 
         {/* Requirements banner */}
-        <AnimatedSection className="mb-10">
-          <div className="glass rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center"
-              style={{ background: "rgba(0, 212, 255, 0.1)", border: "1px solid rgba(0, 212, 255, 0.2)" }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="10" stroke="#00D4FF" strokeWidth="1.5"/>
-                <path d="M12 8V12M12 16H12.01" stroke="#00D4FF" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-            </div>
-            <div className="flex-1">
-              <h3 className="font-bold text-white mb-1">{t.compatibility.requirementsTitle}</h3>
-              <p className="text-gray-400 text-sm">{t.compatibility.requirementsDesc}</p>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-xl"
-              style={{ background: "rgba(0, 212, 255, 0.08)", border: "1px solid rgba(0, 212, 255, 0.15)" }}>
-              <span className="text-cyan-400 font-bold text-sm">{t.compatibility.freeDownload}</span>
-            </div>
+        <div className="rounded-2xl md-surface-secondary-tint p-5 sm:p-6 flex items-start gap-4">
+          <span className="w-10 h-10 rounded-full bg-md-surface-lowest text-md-on-secondary-container flex items-center justify-center flex-shrink-0">
+            <Info className="w-5 h-5" aria-hidden="true" />
+          </span>
+          <div className="space-y-1">
+            <h3 className="font-display font-bold text-lg text-md-on-surface">
+              {t.compatibility.reqTitle}
+            </h3>
+            <p className="text-sm sm:text-base text-md-on-surface-variant leading-relaxed max-w-[70ch]">
+              {t.compatibility.reqBody}
+            </p>
           </div>
-        </AnimatedSection>
+        </div>
 
-        {/* Device grid */}
-        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-          {devices.map((device, i) => (
-            <StaggerItem key={i}>
-              <div className="glass rounded-xl p-4 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: "rgba(0, 212, 255, 0.1)" }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <rect x="5" y="2" width="14" height="20" rx="3" stroke="#00D4FF" strokeWidth="1.5"/>
-                    <circle cx="12" cy="18" r="1" fill="#00D4FF" fillOpacity="0.6"/>
-                  </svg>
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-white truncate">{device.name}</div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-gray-500">{device.year}</span>
-                    <span className="text-xs text-cyan-400">{device.note}</span>
-                  </div>
-                </div>
-                <div className="ml-auto">
-                  <div className="w-5 h-5 rounded-full flex items-center justify-center"
-                    style={{ background: "rgba(0, 212, 255, 0.15)" }}>
-                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                      <path d="M2 6L5 9L10 3" stroke="#00D4FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                </div>
+        {/* Device groups */}
+        <div className="grid md:grid-cols-3 gap-5">
+          {t.compatibility.groups.map((group, idx) => (
+            <article
+              key={group.category}
+              className="rounded-2xl bg-md-surface-lowest md-border p-6 space-y-4"
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-full bg-md-surface flex items-center justify-center">
+                  {groupIcon(idx)}
+                </span>
+                <h3 className="font-display font-bold text-lg text-md-on-surface">
+                  {group.category}
+                </h3>
               </div>
-            </StaggerItem>
+
+              <ul className="space-y-2.5">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-md-on-surface"
+                  >
+                    <CheckCircle2
+                      className="w-4 h-4 text-md-tertiary flex-shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </StaggerContainer>
+        </div>
+
+        <p className="text-sm text-md-on-surface-variant max-w-[74ch] leading-relaxed">
+          {t.compatibility.nonLidarNote}
+        </p>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://voxelscan.app/sitemap.xml
+Sitemap: https://voxelscan-landing.vercel.app/sitemap.xml

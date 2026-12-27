@@ -1,115 +1,139 @@
 "use client";
 
-import { AnimatedSection } from "./AnimatedSection";
+import { useState } from "react";
 import Image from "next/image";
+import { ArrowDownToLine, Check, Copy, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { APP_INFO } from "@/lib/appInfo";
+import { AppStoreQrCode } from "./AppStoreQrCode";
 
 export function DownloadSection() {
   const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(APP_INFO.appStoreUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   return (
-    <section className="py-24 sm:py-32 px-6 relative overflow-hidden" id="download">
-      <div className="section-divider mb-24 sm:mb-32" />
-
-      {/* Full-section ambient glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] opacity-[0.12]"
-          style={{ background: "radial-gradient(ellipse, #00D4FF, transparent 60%)", filter: "blur(80px)" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] opacity-[0.08]"
-          style={{ background: "radial-gradient(ellipse, #7B2FFF, transparent 60%)", filter: "blur(80px)" }} />
-      </div>
-
-      <div className="mx-auto max-w-4xl relative">
-        <AnimatedSection direction="scale">
-          <div
-            className="relative rounded-[2rem] overflow-hidden text-center"
-            style={{
-              background:
-                "linear-gradient(145deg, rgba(0,212,255,0.06) 0%, rgba(10,10,15,0.95) 40%, rgba(123,47,255,0.06) 100%)",
-              border: "1px solid rgba(0,212,255,0.12)",
-              boxShadow: "0 40px 120px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)",
-            }}
-          >
-            {/* Mesh grid overlay */}
-            <div
-              className="absolute inset-0 opacity-[0.04] pointer-events-none"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(0,212,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,1) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-              }}
-            />
-
-            {/* Top glow strip */}
-            <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px"
-              style={{ background: "linear-gradient(90deg, transparent, rgba(0,212,255,0.4), rgba(123,47,255,0.4), transparent)" }}
-            />
-
-            <div className="relative p-10 sm:p-16">
-              {/* App icon */}
-              <div
-                className="w-24 h-24 rounded-3xl mx-auto mb-8 flex items-center justify-center"
-                style={{
-                  background: "linear-gradient(135deg, #00D4FF, #0040FF 50%, #7B2FFF)",
-                  boxShadow: "0 20px 60px rgba(0,212,255,0.3), 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.2)",
-                }}
-              >
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round"/>
-                  <path d="M12 7V17M4 7L12 12L20 7" stroke="white" strokeWidth="1.2" strokeOpacity="0.6"/>
-                  <circle cx="12" cy="12" r="2.5" fill="white" fillOpacity="0.9"/>
-                </svg>
-              </div>
-
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 tracking-tight"
-                style={{ letterSpacing: "-0.02em" }}>
-                {t.download.heading1}{" "}
-                <span className="gradient-text">{t.download.heading2}</span>
-              </h2>
-
-              <p className="text-gray-400 text-lg sm:text-xl mb-10 max-w-xl mx-auto leading-relaxed">
-                {t.download.description}
-              </p>
-
-              {/* App Store badge */}
-              <div className="flex justify-center mb-10">
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block transition-all hover:scale-105 active:scale-95 hover:drop-shadow-[0_0_20px_rgba(0,212,255,0.4)]"
-                >
-                  <Image
-                    src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                    alt={t.download.appStoreAlt}
-                    width={200}
-                    height={67}
-                    className="h-16 w-auto"
-                  />
-                </a>
-              </div>
-
-              {/* Trust indicators */}
-              <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-                {[
-                  { text: t.download.stat1, color: "#00D4FF" },
-                  { text: t.download.stat2, color: "#7B2FFF" },
-                  { text: t.download.stat3, color: "#00D4FF" },
-                  { text: t.download.stat4, color: "#7B2FFF" },
-                ].map(({ text, color }, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-gray-400">
-                    <div
-                      className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                      style={{ background: color, boxShadow: `0 0 6px ${color}` }}
-                    />
-                    <span>{text}</span>
-                  </div>
-                ))}
+    <section
+      id="download"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 md-divider-t"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="rounded-2xl md-surface-primary-tint p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-10 items-center">
+          {/* Left: Brand, Headline, Primary CTA & Specs */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/images/app-icon.png"
+                alt={APP_INFO.name}
+                width={60}
+                height={60}
+                className="rounded-2xl ring-1 ring-black/10 flex-shrink-0"
+              />
+              <div>
+                <p className="font-display font-extrabold text-xl text-md-on-surface">
+                  {APP_INFO.name}
+                </p>
+                <p className="text-xs sm:text-sm font-medium text-md-on-surface-variant">
+                  {APP_INFO.developer}
+                </p>
               </div>
             </div>
+
+            <div className="space-y-3">
+              <h2 className="md-section-title text-md-on-surface">
+                {t.download.title}
+              </h2>
+              <p className="text-base sm:text-lg text-md-on-surface-variant leading-relaxed max-w-[54ch]">
+                {t.download.subtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={APP_INFO.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="md-btn-filled inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base"
+              >
+                <ArrowDownToLine className="w-4 h-4" aria-hidden="true" />
+                <span>{t.download.ctaPrimary}</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="md-btn-outlined inline-flex items-center gap-2 px-5 py-3 text-sm bg-md-surface-lowest"
+              >
+                {copied ? (
+                  <Check
+                    className="w-4 h-4 text-md-tertiary"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span aria-live="polite">
+                  {copied ? t.download.copied : t.download.ctaCopy}
+                </span>
+              </button>
+            </div>
+
+            {/* Direct URL readout */}
+            <p className="text-xs text-md-on-surface-variant break-all">
+              <span className="font-semibold text-md-on-surface">
+                {t.download.directLinkLabel}{" "}
+              </span>
+              <a
+                href={APP_INFO.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono underline underline-offset-2 hover:text-md-primary"
+              >
+                {APP_INFO.appStoreUrl}
+              </a>
+            </p>
+
+            {/* Metadata pills */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {t.download.specs.map((spec) => (
+                <span
+                  key={spec}
+                  className="rounded-full bg-md-surface-lowest px-3 py-1 text-xs font-semibold text-md-on-surface md-border-subtle tabular"
+                >
+                  {spec}
+                </span>
+              ))}
+            </div>
           </div>
-        </AnimatedSection>
+
+          {/* Right: Crisp Large Scannable QR Card */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="rounded-2xl bg-md-surface-lowest md-border p-6 sm:p-7 flex flex-col items-center text-center gap-4 w-full max-w-xs">
+              <AppStoreQrCode size={210} ariaLabel={t.download.qrAriaLabel} />
+              <div className="space-y-1">
+                <p className="font-display font-bold text-base text-md-on-surface">
+                  {t.download.qrHeading}
+                </p>
+                <p className="text-xs text-md-on-surface-variant leading-snug">
+                  {t.download.qrCaption}
+                </p>
+              </div>
+              <span className="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-md-surface text-md-on-surface-variant tabular">
+                apps.apple.com/app/id{APP_INFO.appStoreId}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

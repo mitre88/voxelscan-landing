@@ -1,35 +1,29 @@
-# VoxelScan Landing Page
+# AI Scan 3D — Product Website
 
-Marketing landing page for VoxelScan — Professional 3D LiDAR Scanner for iPhone.
+Material Design 3 product website for **AI Scan 3D** (formerly VoxelScan), an on-device LiDAR 3D scanner for iPhone, iPad Pro, and iPhone Duo.
 
-## Stack
+- **App Store**: https://apps.apple.com/app/id6762030292
+- **Live Site**: https://voxelscan-landing.vercel.app
+- **Support**: https://voxelscan-landing.vercel.app/support · `bedr10_capacitacion@hotmail.com`
+- **Privacy Policy**: https://voxelscan-landing.vercel.app/privacy
 
-- Next.js 14 with App Router
-- Tailwind CSS
-- Framer Motion
-- TypeScript
+## Features
+- Material Design 3 OKLCH tonal surfaces with Light and Dark themes (`lib/ThemeContext.tsx`)
+- Real inline SVG QR code (`qrcode`) encoding the live App Store URL
+- Interactive real-device showcase (iPhone Pro, iPhone Duo, 3D Gallery, and 15 s demo video)
+- Step-by-step usage guide, settings reference table, and field-tested LiDAR scanning tips
+- Interactive 5-format export hub (STL in mm, USDZ, OBJ, PLY, and real `CADAnalysisService` JSON schema)
+- Spanish (`es`), English (`en`), and French (`fr`) translations
 
-## Pages
-
-- `/` — Main landing page
-- `/privacy` — Privacy Policy
-- `/support` — Support & FAQ
-
-## Development
-
+## Local Development
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Checks
+```bash
+npx tsc --noEmit && npm run lint && npm run build
+```
 
-## Deploy
-
-Deployed on Vercel. Push to main branch triggers automatic deployment.
-
-## About VoxelScan
-
-VoxelScan turns iPhone into a professional 3D scanner using LiDAR, ARKit, SceneKit, and Metal. Compete with dedicated hardware at zero cost.
-
-Built by [Nextechia](https://nextechia.com).
+Deployments run through GitHub PRs connected to Vercel. Do not deploy directly with `vercel deploy`.

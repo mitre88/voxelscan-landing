@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 import { translations, Lang, Translations } from "./i18n";
 
 type LanguageContextType = {
@@ -9,51 +15,50 @@ type LanguageContextType = {
   t: Translations;
 };
 
+const STORAGE_KEY = "aiscan3d-lang";
+const SUPPORTED: Lang[] = ["es", "en", "fr"];
+
 const LanguageContext = createContext<LanguageContextType>({
-  lang: "en",
+  lang: "es",
   setLang: () => {},
-  t: translations.en,
+  t: translations.es,
 });
 
-const SUPPORTED: Lang[] = ["en", "fr", "es"];
-
 function detectLang(): Lang {
-  if (typeof window === "undefined") return "en";
+  if (typeof window === "undefined") return "es";
   try {
-    const stored = localStorage.getItem("voxelscan-lang") as Lang | null;
+    const stored = localStorage.getItem(STORAGE_KEY) as Lang | null;
     if (stored && SUPPORTED.includes(stored)) return stored;
     const browser = navigator.language?.toLowerCase().split("-")[0];
-    if (browser === "fr" || browser === "es") return browser;
+    if (browser === "en" || browser === "fr" || browser === "es") {
+      return browser;
+    }
   } catch {
-    // ignore — localStorage may be blocked in private mode
+    // ignore private mode restrictions
   }
-  return "en";
+  return "es";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Initial render must match server output to avoid hydration mismatch.
-  // The inline no-flash script in <head> already sets <html lang> correctly,
-  // so screen readers and CSS see the right language immediately. The visible
-  // text content swaps once useEffect runs (single re-render, no flash for
-  // returning users since they're served the same static HTML either way).
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>("es");
 
   useEffect(() => {
     const detected = detectLang();
-    if (detected !== "en") setLangState(detected);
+    if (detected !== "es") setLangState(detected);
     document.documentElement.lang = detected;
+    document.documentElement.dataset.lang = detected;
   }, []);
 
-  const setLang = (l: Lang) => {
-    setLangState(l);
+  const setLang = (next: Lang) => {
+    setLangState(next);
     try {
-      localStorage.setItem("voxelscan-lang", l);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // ignore
     }
     if (typeof document !== "undefined") {
-      document.documentElement.lang = l;
-      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.lang = next;
+      document.documentElement.dataset.lang = next;
     }
   };
 
