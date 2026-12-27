@@ -3,33 +3,40 @@
 import { useLanguage } from "@/lib/LanguageContext";
 import { Lang } from "@/lib/i18n";
 
-const LANGS: { code: Lang; label: string; flag: string }[] = [
-  { code: "en", label: "EN", flag: "🇬🇧" },
-  { code: "fr", label: "FR", flag: "🇫🇷" },
-  { code: "es", label: "ES", flag: "🇪🇸" },
+const LANG_OPTIONS: { code: Lang; label: string; name: string }[] = [
+  { code: "es", label: "ES", name: "Español" },
+  { code: "en", label: "EN", name: "English" },
+  { code: "fr", label: "FR", name: "Français" },
 ];
 
 export function LanguageSwitcher() {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
 
   return (
-    <div className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1 rounded-xl glass">
-      {LANGS.map(({ code, label, flag }) => (
-        <button
-          key={code}
-          onClick={() => setLang(code)}
-          aria-label={`Switch to ${label}`}
-          aria-pressed={lang === code}
-          className={`flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg text-xs font-semibold transition-all ${
-            lang === code
-              ? "bg-cyan-400/20 text-cyan-400 border border-cyan-400/30"
-              : "text-gray-500 hover:text-gray-300 border border-transparent"
-          }`}
-        >
-          <span aria-hidden="true">{flag}</span>
-          <span className="hidden sm:inline">{label}</span>
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label={t.nav.languageLabel}
+      className="inline-flex items-center rounded-full bg-md-surface p-0.5 md-border"
+    >
+      {LANG_OPTIONS.map((opt) => {
+        const active = lang === opt.code;
+        return (
+          <button
+            key={opt.code}
+            type="button"
+            onClick={() => setLang(opt.code)}
+            aria-pressed={active}
+            aria-label={opt.name}
+            className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors duration-150 ${
+              active
+                ? "bg-md-primary-container text-md-on-primary-container"
+                : "text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-high"
+            }`}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

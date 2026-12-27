@@ -1,102 +1,123 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
+import { ThemeProvider } from "@/lib/ThemeContext";
+import { APP_INFO } from "@/lib/appInfo";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://voxelscan.app"),
-  title: "VoxelScan — Professional 3D LiDAR Scanner for iPhone",
+  metadataBase: new URL(APP_INFO.siteUrl),
+  title: "AI Scan 3D: Escáner LiDAR 3D para iPhone y iPad",
   description:
-    "Turn your iPhone into a professional 3D scanner. Capture objects and rooms with LiDAR, export to USDZ, OBJ, STL, PLY. Compete with dedicated hardware — free.",
+    "Convierte tu iPhone o iPad Pro con LiDAR en un escáner 3D privado en el dispositivo. Referencias CAD aproximadas, STL en milímetros reales, USDZ, OBJ, PLY y CAD JSON. Gratis y sin cuenta.",
   keywords: [
-    "LiDAR scanner",
-    "3D scanner iPhone",
-    "3D scanning app",
+    "AI Scan 3D",
+    "VoxelScan",
+    "escáner 3D iPhone",
+    "LiDAR scanner iPhone",
+    "STL en milímetros",
     "USDZ export",
     "OBJ export",
-    "STL 3D printing",
-    "ARKit scanner",
-    "room scanner",
-    "3D model app",
-    "iOS LiDAR",
-    "iPhone Pro scanner",
-    "scanner 3D",
-    "escáner 3D",
+    "PLY export",
+    "CAD JSON",
+    "AR Quick Look",
+    "iPad Pro LiDAR",
+    "iPhone Duo",
   ],
-  authors: [{ name: "Nextechia" }],
-  creator: "Nextechia",
-  publisher: "Nextechia",
+  authors: [{ name: "NEXTECH.IA" }],
+  creator: "Alejandro Hernandez Mitre",
+  publisher: "NEXTECH.IA",
   openGraph: {
-    title: "VoxelScan — Professional 3D LiDAR Scanner for iPhone",
+    title: "AI Scan 3D: Escáner LiDAR 3D para iPhone y iPad",
     description:
-      "Turn your iPhone into a professional 3D scanner. Capture objects and rooms with LiDAR, export to USDZ, OBJ, STL, PLY.",
-    url: "https://voxelscan.app",
-    siteName: "VoxelScan",
+      "Escanea objetos y habitaciones con LiDAR en el dispositivo. Exporta STL en milímetros reales, USDZ, OBJ, PLY y CAD JSON. Gratis y 100% local.",
+    url: APP_INFO.siteUrl,
+    siteName: "AI Scan 3D",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "VoxelScan — Professional 3D LiDAR Scanner for iPhone",
+        alt: "AI Scan 3D: Escáner LiDAR 3D para iPhone, iPad Pro e iPhone Duo",
       },
     ],
-    locale: "en_US",
-    alternateLocale: ["fr_FR", "es_ES"],
+    locale: "es_MX",
+    alternateLocale: ["en_US", "fr_FR"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VoxelScan — Professional 3D LiDAR Scanner for iPhone",
+    title: "AI Scan 3D: Escáner LiDAR 3D para iPhone y iPad",
     description:
-      "Turn your iPhone into a professional 3D scanner. Capture objects and rooms with LiDAR, export to USDZ, OBJ, STL, PLY.",
+      "Referencias CAD aproximadas, STL en milímetros, USDZ, OBJ, PLY y CAD JSON en el dispositivo.",
     images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   alternates: {
-    canonical: "https://voxelscan.app",
+    canonical: APP_INFO.siteUrl,
   },
   other: {
-    "apple-itunes-app": "app-id=0000000000",
+    "apple-itunes-app": `app-id=${APP_INFO.appStoreId}`,
   },
 };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "VoxelScan",
+  name: APP_INFO.name,
+  alternateName: APP_INFO.formerName,
   description:
-    "Professional 3D LiDAR Scanner for iPhone. Capture objects and rooms, export to USDZ, OBJ, STL, PLY.",
-  operatingSystem: "iOS 16.0+",
+    "On-device LiDAR 3D scanner for iPhone and iPad. Export STL in millimetres, USDZ, OBJ, PLY, and CAD JSON references privately.",
+  operatingSystem: APP_INFO.minOs,
   applicationCategory: "UtilitiesApplication",
-  inLanguage: ["en", "fr", "es"],
+  softwareVersion: APP_INFO.version,
+  inLanguage: ["en", "es", "fr", "pt-BR", "ja", "zh-Hans"],
+  downloadUrl: APP_INFO.appStoreUrl,
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "USD",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    ratingCount: "847",
-  },
   author: {
     "@type": "Organization",
-    name: "Nextechia",
+    name: "NEXTECH.IA",
   },
 };
 
-// Inline script that runs BEFORE React hydrates. Sets <html lang> from localStorage
-// or browser preference so screen readers and CSS see the correct language immediately.
-const noFlashScript = `(function(){try{var s=localStorage.getItem('voxelscan-lang');if(!s){var b=(navigator.language||'en').toLowerCase().split('-')[0];if(b==='fr'||b==='es')s=b;else s='en';}if(['en','fr','es'].indexOf(s)!==-1){document.documentElement.lang=s;document.documentElement.setAttribute('data-lang',s);}}catch(e){}})();`;
+const initPreferencesScript = `(function(){try{
+var t=localStorage.getItem('aiscan3d-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}
+document.documentElement.dataset.theme=t;
+var l=localStorage.getItem('aiscan3d-lang');
+if(!l){var b=(navigator.language||'es').toLowerCase().split('-')[0];l=(b==='en'||b==='fr'||b==='es')?b:'es';}
+document.documentElement.lang=l;
+document.documentElement.dataset.lang=l;
+}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -104,16 +125,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${figtree.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initPreferencesScript }} />
       </head>
-      <body className="bg-[#0A0A0F] text-white antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+      <body>
+        <ThemeProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

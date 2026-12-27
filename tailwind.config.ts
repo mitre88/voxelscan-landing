@@ -4,55 +4,45 @@ const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
       fontFamily: {
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "SF Pro Display",
-          "SF Pro Text",
-          "Helvetica Neue",
-          "system-ui",
-          "sans-serif",
-        ],
+        display: ["var(--font-display)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
-        cyan: {
-          400: "#00D4FF",
-          500: "#00B8E0",
+        md: {
+          bg: "var(--md-bg)",
+          "surface-lowest": "var(--md-surface-lowest)",
+          "surface-low": "var(--md-surface-low)",
+          surface: "var(--md-surface)",
+          "surface-high": "var(--md-surface-high)",
+          "surface-highest": "var(--md-surface-highest)",
+          "on-surface": "var(--md-on-surface)",
+          "on-surface-variant": "var(--md-on-surface-variant)",
+          outline: "var(--md-outline)",
+          "outline-variant": "var(--md-outline-variant)",
+          primary: "var(--md-primary)",
+          "on-primary": "var(--md-on-primary)",
+          "primary-brand": "var(--md-primary-brand)",
+          "primary-container": "var(--md-primary-container)",
+          "on-primary-container": "var(--md-on-primary-container)",
+          secondary: "var(--md-secondary)",
+          "on-secondary": "var(--md-on-secondary)",
+          "secondary-container": "var(--md-secondary-container)",
+          "on-secondary-container": "var(--md-on-secondary-container)",
+          tertiary: "var(--md-tertiary)",
+          "on-tertiary": "var(--md-on-tertiary)",
+          "tertiary-container": "var(--md-tertiary-container)",
+          "on-tertiary-container": "var(--md-on-tertiary-container)",
         },
-        brand: {
-          cyan: "#00D4FF",
-          blue: "#0040FF",
-          purple: "#7B2FFF",
-          dark: "#0A0A0F",
-        },
-      },
-      animation: {
-        "float": "float 6s ease-in-out infinite",
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "spin-slow": "spin 20s linear infinite",
-        "mesh-drift": "meshDrift 15s ease-in-out infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
-        meshDrift: {
-          "0%, 100%": { transform: "translate(0, 0) rotate(0deg)" },
-          "33%": { transform: "translate(30px, -20px) rotate(5deg)" },
-          "66%": { transform: "translate(-20px, 10px) rotate(-3deg)" },
-        },
-      },
-      backdropBlur: {
-        xs: "2px",
       },
     },
   },
-  darkMode: "class",
   plugins: [],
 };
 
