@@ -757,28 +757,28 @@ end_header`,
     privacy: {
       backHome: "Volver a AI Scan 3D",
       title: "Política de privacidad",
-      updated: "Última actualización: 26 de diciembre de 2026",
+      updated: "Última actualización: 28 de diciembre de 2026",
       summary:
-        "Tus escaneos se procesan y guardan localmente en tu dispositivo. AI Scan 3D no envía escaneos al desarrollador ni a servicios externos de IA. Solo tú decides si compartes un archivo exportado.",
+        "Tus escaneos, fotografías, planos de habitación y medidas se procesan y guardan localmente en tu dispositivo. AI Scan 3D no envía escaneos al desarrollador ni a servicios externos de IA. Solo tú decides si compartes un archivo exportado.",
       sections: [
         {
-          title: "1. Cámara y sensor LiDAR",
+          title: "1. Cámara, LiDAR, captura guiada y habitaciones",
           body: [
-            "AI Scan 3D utiliza la cámara, la profundidad LiDAR y el seguimiento de ARKit para reconstruir objetos y espacios cercanos. Si activas la captura de textura, las imágenes de cámara añaden color a la malla. Todo este procesamiento ocurre en el dispositivo.",
-            "El permiso de cámara es necesario para realizar nuevos escaneos y puedes revocarlo cuando quieras desde Ajustes de iOS.",
+            "AI Scan 3D (incluida la versión 1.0.6) utiliza la cámara, la profundidad LiDAR, el seguimiento de ARKit, la reconstrucción fotográfica guiada en el dispositivo (Apple Object Capture) y el reconocimiento de habitaciones (Apple RoomPlan) para reconstruir objetos y espacios cercanos. Todo este procesamiento ocurre en el dispositivo.",
+            "El permiso de cámara es necesario para realizar nuevos escaneos y puedes revocarlo cuando quieras desde Ajustes de iOS o iPadOS. La app no graba audio ni utiliza el micrófono.",
           ],
         },
         {
-          title: "2. Almacenamiento local",
+          title: "2. Almacenamiento local y APIs del sistema",
           body: [
-            "Los archivos 3D, sus datos de color, nombres, fechas y preferencias (resolución, decimación, idioma y recordatorios) se guardan en el almacenamiento local de la app.",
+            "Los archivos 3D, archivos auxiliares de geometría y color, imágenes temporales de reconstrucción, resúmenes de habitaciones y preferencias en UserDefaults (resolución, simplificación, textura, idioma, introducción y recordatorios) se guardan en el almacenamiento local de la app. Las fechas de archivo organizan tu biblioteca local y el tiempo de actividad del sistema se consulta únicamente como control local de espera al codificar videos giratorios.",
             "Eliminar un escaneo dentro de la app borra su registro y archivos asociados. Desinstalar la app elimina su almacenamiento local. Las copias que exportes a Archivos, Fotos u otras apps se gestionan por separado.",
           ],
         },
         {
           title: "3. Exportación y uso compartido",
           body: [
-            "Al exportar, la app genera el archivo localmente. Cuando usas la hoja de compartir del sistema, tú eliges el destino (AirDrop, Archivos, correo u otra app). El desarrollador no recibe ninguna copia.",
+            "Al exportar (STL en milímetros, OBJ, PLY, USDZ, objeto aislado o escaneo completo, perfil CAD JSON y video MP4 giratorio), la app genera el archivo localmente. Cuando usas la hoja de compartir del sistema, tú eliges el destino. El desarrollador no recibe ninguna copia.",
           ],
         },
         {
@@ -790,7 +790,7 @@ end_header`,
         {
           title: "5. Recordatorios opcionales",
           body: [
-            "Si activas los recordatorios diarios, las notificaciones se programan localmente en tu dispositivo sin usar servidores push externos.",
+            "Si activas los recordatorios diarios (7:00 y 19:00), las notificaciones se programan localmente en tu dispositivo sin usar servidores push externos.",
           ],
         },
         {
@@ -1333,28 +1333,28 @@ end_header`,
     privacy: {
       backHome: "Back to AI Scan 3D",
       title: "Privacy Policy",
-      updated: "Last updated: December 26, 2026",
+      updated: "Last updated: December 28, 2026",
       summary:
-        "Your scans are processed and stored locally on your device. AI Scan 3D does not upload scans to the developer or remote AI services. You choose when to share an exported file.",
+        "Your scans, photos, room layouts, and measurements are processed and stored locally on your device. AI Scan 3D does not upload scans to the developer or remote AI services. You choose when to share an exported file.",
       sections: [
         {
-          title: "1. Camera & LiDAR",
+          title: "1. Camera, LiDAR, Guided Photos & Room Recognition",
           body: [
-            "The app uses camera images, LiDAR depth, and ARKit tracking to reconstruct nearby geometry. When texture capture is enabled, camera images supply surface color. All processing stays on-device.",
-            "Camera access is required for live scanning and can be revoked anytime in iOS Settings.",
+            "AI Scan 3D (including version 1.0.6) uses camera images, LiDAR depth, ARKit tracking, on-device guided photo reconstruction (Apple Object Capture), and on-device room recognition (Apple RoomPlan) to reconstruct nearby objects and spaces. All processing stays on-device.",
+            "Camera access is required for live scanning and can be revoked anytime in iOS/iPadOS Settings. No audio is recorded by the app.",
           ],
         },
         {
-          title: "2. Local storage",
+          title: "2. Local storage & system APIs",
           body: [
-            "3D scan files, color data, library metadata, and app preferences stay in local app storage.",
-            "Deleting a scan removes its files. Deleting the app removes local storage. Files exported elsewhere remain managed in those destinations.",
+            "3D scan files, geometry and color sidecars, temporary working reconstruction images, room summaries, library metadata, and local preferences in UserDefaults stay in local app storage. File timestamps organize your local library and system uptime is read solely as a local elapsed-time watchdog while encoding rotating preview videos.",
+            "Deleting a scan removes its local files. Deleting the app removes local storage. Files exported elsewhere remain managed in those destinations.",
           ],
         },
         {
           title: "3. Exporting & sharing",
           body: [
-            "Exporting builds files locally. When using the iOS share sheet, you choose the destination. The developer receives no copy.",
+            "Exporting builds files locally (millimetre STL, OBJ, PLY, USDZ, isolated-object or full-scan meshes, CAD JSON profiles, and rotating MP4 videos). When using the iOS share sheet, you choose the destination. The developer receives no copy.",
           ],
         },
         {
@@ -1366,7 +1366,7 @@ end_header`,
         {
           title: "5. Optional reminders",
           body: [
-            "If enabled, daily scan reminders are scheduled locally with zero external push servers.",
+            "If enabled, daily scan reminders (7:00 AM and 7:00 PM) are scheduled locally with zero external push servers.",
           ],
         },
         {
@@ -1828,15 +1828,15 @@ end_header`,
     privacy: {
       backHome: "Retour à AI Scan 3D",
       title: "Politique de confidentialité",
-      updated: "Dernière mise à jour : 26 décembre 2026",
-      summary: "Vos scans sont traités et stockés uniquement sur votre appareil.",
+      updated: "Dernière mise à jour : 28 décembre 2026",
+      summary: "Vos scans, photos, plans de pièce et mesures sont traités et stockés uniquement sur votre appareil (v1.0.6).",
       sections: [
-        { title: "1. Caméra et LiDAR", body: ["Traitement local via ARKit. Accès révocable dans Réglages iOS."] },
-        { title: "2. Stockage local", body: ["Supprimer un scan efface ses fichiers locaux."] },
-        { title: "3. Partage", body: ["Vous choisissez la destination via la feuille de partage iOS."] },
-        { title: "4. Sans compte ni suivi", body: ["Aucune publicité, analytique ou synchronisation cloud."] },
-        { title: "5. Rappels", body: ["Programmés localement sur l'appareil."] },
-        { title: "6. Site et contact", body: ["Hébergé sur Vercel. Contact : bedr10_capacitacion@hotmail.com."] },
+        { title: "1. Caméra, LiDAR, Object Capture et RoomPlan", body: ["Traitement 100 % local sur l'appareil (ARKit, reconstruction photo guidée et reconnaissance de pièces). Accès caméra révocable dans Réglages iOS ; aucun son n'est enregistré."] },
+        { title: "2. Stockage local et API système", body: ["Modèles 3D, couleurs, résumés de pièces et préférences UserDefaults restent dans le stockage local. Horodatages utilisés pour la bibliothèque et temps de fonctionnement système utilisé uniquement pour le contrôle local du délai d'export vidéo."] },
+        { title: "3. Exportation et partage", body: ["Exports générés localement (STL en mm, OBJ, PLY, USDZ, objet isolé ou scan complet, CAD JSON et vidéo MP4). Vous choisissez la destination via la feuille de partage iOS."] },
+        { title: "4. Sans compte ni suivi", body: ["Aucune publicité, analytique, synchronisation cloud propriétaire ni abonnement dans la v1.0.6."] },
+        { title: "5. Rappels locaux", body: ["Rappels quotidiens facultatifs (7 h et 19 h) programmés localement sur l'appareil."] },
+        { title: "6. Site et contact", body: ["Hébergé sur Vercel sans pistage publicitaire. Contact : bedr10_capacitacion@hotmail.com."] },
       ],
       contactLabel: "Contact :",
       externalLink: "Voir sur GitHub Pages",
