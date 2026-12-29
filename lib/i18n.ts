@@ -3,7 +3,7 @@ export type Lang = "es" | "en" | "fr";
 export type ExportFormatId = "stl" | "usdz" | "obj" | "ply" | "cad";
 
 export interface ShowcaseTabCopy {
-  id: "iphone" | "duo" | "gallery" | "video";
+  id: "iphone" | "duo" | "gallery" | "video" | "model" | "mesh" | "share";
   label: string;
   captionTitle: string;
   captionBody: string;
@@ -54,16 +54,7 @@ export interface Translations {
   };
   hero: {
     chip: string;
-    title: string;
-    subtitle: string;
-    primaryCta: string;
-    secondaryCta: string;
-    qrTitle: string;
-    qrSubtitle: string;
     qrAriaLabel: string;
-    copyLink: string;
-    copied: string;
-    formerNameNote: string;
     showcaseLabel: string;
     playVideo: string;
     pauseVideo: string;
@@ -73,46 +64,8 @@ export interface Translations {
   benefits: {
     title: string;
     subtitle: string;
-    cad: {
-      badge: string;
-      title: string;
-      body: string;
-      points: string[];
-      truthNote: string;
-      demoObject: string;
-      demoDims: string;
-      demoScoreLabel: string;
-      demoScore: string;
-      demoSourceLabel: string;
-      demoSource: string;
-    };
-    stl: {
-      badge: string;
-      title: string;
-      body: string;
-      beforeLabel: string;
-      afterLabel: string;
-      note: string;
-    };
-    privacy: {
-      badge: string;
-      title: string;
-      body: string;
-      pills: string[];
-    };
-    viewer: {
-      badge: string;
-      title: string;
-      body: string;
-      modes: string[];
-      imageAlt: string;
-    };
-    devices: {
-      badge: string;
-      title: string;
-      body: string;
-      langsLabel: string;
-    };
+    privacy: string;
+    languages: string;
   };
   guide: {
     title: string;
@@ -130,12 +83,6 @@ export interface Translations {
       values: string;
       effect: string;
     }[];
-    tipsTitle: string;
-    tipsSubtitle: string;
-    tips: {
-      title: string;
-      body: string;
-    }[];
   };
   exports: {
     title: string;
@@ -145,12 +92,6 @@ export interface Translations {
     qualityLabel: string;
     softwareLabel: string;
     formats: ExportFormatCopy[];
-    useCasesTitle: string;
-    useCases: {
-      title: string;
-      body: string;
-      formatTag: string;
-    }[];
   };
   compatibility: {
     title: string;
@@ -233,7 +174,7 @@ export const translations: Record<Lang, Translations> = {
     meta: {
       title: "AI Scan 3D — Escáner LiDAR 3D para iPhone y iPad",
       description:
-        "Convierte tu iPhone o iPad Pro con LiDAR en un escáner 3D privado en el dispositivo. Referencias CAD aproximadas, STL en milímetros reales, USDZ, OBJ, PLY y CAD JSON. Gratis y sin cuenta.",
+        "Escanea objetos y habitaciones con LiDAR en iPhone y iPad. Aprende a capturar, comprobar medidas y elegir el formato de exportación con AI Scan 3D.",
     },
     skipToContent: "Saltar al contenido principal",
     nav: {
@@ -250,23 +191,34 @@ export const translations: Record<Lang, Translations> = {
       languageLabel: "Idioma",
     },
     hero: {
-      chip: "iOS 17+ · LiDAR en el dispositivo · Gratis",
-      title: "Escanea en 3D con tu iPhone. Exporta a escala real.",
-      subtitle:
-        "Captura objetos y habitaciones con el sensor LiDAR, revisa medidas aproximadas listas para CAD y exporta STL en milímetros, USDZ, OBJ, PLY o CAD JSON sin subir tus archivos a la nube.",
-      primaryCta: "Descargar en el App Store",
-      secondaryCta: "Cómo usar la app",
-      qrTitle: "Instalación directa",
-      qrSubtitle: "Escanea con la cámara de tu iPhone o iPad para abrir AI Scan 3D en el App Store.",
+      chip: "LiDAR para iPhone y iPad Pro · iOS 17+",
       qrAriaLabel: "Código QR para descargar AI Scan 3D en el App Store (id6762030292)",
-      copyLink: "Copiar enlace",
-      copied: "Enlace copiado",
-      formerNameNote: "Anteriormente conocida como VoxelScan · v1.0.6",
       showcaseLabel: "Vistas reales de AI Scan 3D",
       playVideo: "Reproducir demo",
       pauseVideo: "Pausar demo",
       videoLabel: "Video de vista previa de AI Scan 3D en iPhone",
       tabs: [
+        {
+          id: "model",
+          label: "Vista 3D",
+          deviceTag: "Visor de objetos",
+          captionTitle: "¿Qué quedó dentro del escaneo?",
+          captionBody: "Si la app consigue separar la pieza, alterna entre Objeto y Escaneo completo. Así puedes detectar si la mesa afecta las medidas aproximadas del asistente CAD.",
+        },
+        {
+          id: "mesh",
+          label: "Malla",
+          deviceTag: "Vista alámbrica",
+          captionTitle: "Busca huecos antes de exportar",
+          captionBody: "Acerca la vista a un borde fino. Si la trama se interrumpe donde debería haber una superficie, vuelve a capturar desde otro ángulo. Cambia a Puntos para ver la distribución de vértices.",
+        },
+        {
+          id: "share",
+          label: "Exportar",
+          deviceTag: "Opciones para compartir",
+          captionTitle: "Elige qué va a recibir la otra persona",
+          captionBody: "Para compartir solo el objeto detectado, elige OBJ, STL o PLY. Para USDZ o el perfil CAD JSON selecciona Escaneo completo. Revisa la copia antes de enviarla.",
+        },
         {
           id: "iphone",
           label: "iPhone Pro",
@@ -292,80 +244,31 @@ export const translations: Record<Lang, Translations> = {
           id: "video",
           label: "Video demo",
           deviceTag: "Vista previa · 15 s",
-          captionTitle: "Flujo completo en acción",
-          captionBody: "Recorre la experiencia real de captura, visor 3D y exportación lista para AR Quick Look o impresión 3D.",
+          captionTitle: "Reconoce los controles principales",
+          captionBody: "Mira dónde están los modos de escaneo y los ajustes para configurar tu próxima captura.",
         },
       ],
     },
     benefits: {
-      title: "Hecha para trabajar con geometría real, no para demos",
-      subtitle:
-        "Cada herramienta dentro de AI Scan 3D resuelve un cuello de botella concreto entre escanear un objeto físico y abrirlo en tu flujo de impresión 3D, CAD o realidad aumentada.",
-      cad: {
-        badge: "Asistente CAD en el dispositivo",
-        title: "Mide el objeto, no toda la mesa ni la pared",
-        body:
-          "En Modo objeto, el análisis CAD detecta superficies planas (piso, escritorio, repisa), aísla la forma principal cerca del centro y calcula su caja orientada de ancho, alto y fondo. También genera una puntuación de preparación CAD (0–100) y un archivo CAD JSON listo para documentar tu referencia.",
-        points: [
-          "Separa automáticamente una taza del escritorio o una silla del piso.",
-          "Ancho y fondo independientes de cómo quedó girado el objeto.",
-          "Puntuación de preparación con grado (Excelente, Bueno, Preliminar, Limitado).",
-        ],
-        truthNote:
-          "Nota técnica: las medidas son referencias aproximadas generadas desde LiDAR en el dispositivo, no tolerancias industriales STEP. Confirma cotas críticas con vernier o flexómetro antes de fabricar.",
-        demoObject: "Taza de cerámica · Modo objeto",
-        demoDims: "96 × 104 × 84 mm",
-        demoScoreLabel: "Preparación CAD",
-        demoScore: "86% · Excelente",
-        demoSourceLabel: "Origen de medición",
-        demoSource: "Objeto aislado · caja orientada",
-      },
-      stl: {
-        badge: "Impresión 3D · v1.0.6",
-        title: "Exportación STL en milímetros reales",
-        body:
-          "El formato STL no guarda unidades, y los laminadores como Bambu Studio, PrusaSlicer o Cura interpretan cada número como milímetros. AI Scan 3D convierte la malla automáticamente de metros a milímetros y protege contornos y huecos al simplificar triángulos.",
-        beforeLabel: "Antes (en metros)",
-        afterLabel: "Ahora (STL en mm)",
-        note: "Una pieza de 10 cm se abre como 100 mm, lista para escalar o verificar en tu slicer. OBJ, PLY y USDZ conservan metros.",
-      },
-      privacy: {
-        badge: "Privacidad por diseño",
-        title: "Cero nube, cero cuenta, cero telemetría",
-        body:
-          "Tanto la reconstrucción LiDAR como el análisis CAD, las exportaciones y los videos 360° se procesan localmente en tu iPhone o iPad. Funciona en talleres, obras y laboratorios sin conexión.",
-        pills: ["Procesamiento local", "Sin registro", "Sin anuncios", "Sin compras ocultas"],
-      },
-      viewer: {
-        badge: "Inspección y presentación",
-        title: "Visor 3D, AR Quick Look y video 360°",
-        body:
-          "Cambia entre vistas Sólido, Wireframe y Puntos para revisar la malla antes de exportar. Coloca tu modelo en el espacio real con AR Quick Look o renderiza un video giratorio listo para compartir.",
-        modes: ["Sólido", "Wireframe", "Nube de puntos", "AR Quick Look", "Video 360°"],
-        imageAlt: "Galería local de escaneos 3D en AI Scan 3D sobre iPhone Duo",
-      },
-      devices: {
-        badge: "Ecosistema Apple nativo",
-        title: "Adaptada a iPhone, iPad Pro y iPhone Duo",
-        body:
-          "Interfaz en seis idiomas con cambio inmediato desde Ajustes y soporte de tamaños de texto accesibles. Incluye aviso automático de límite de tamaño para evitar perder escaneos largos.",
-        langsLabel: "Idiomas incluidos en la app:",
-      },
+      title: "Revisa la pieza desde todos los ángulos",
+      subtitle: "Gira el modelo en la galería, descubre zonas sin cubrir y elige qué parte quieres compartir. Vista previa del visor en la versión 1.0.6.",
+      privacy: "La captura y el procesamiento se hacen en tu dispositivo. Solo compartes los archivos que eliges.",
+      languages: "Interfaz en español, inglés, francés, portugués de Brasil, japonés y chino simplificado.",
     },
     guide: {
-      title: "Cómo usar AI Scan 3D paso a paso",
+      title: "Tu primer escaneo, paso a paso",
       subtitle:
-        "Cuatro pasos directos para conseguir mallas limpias, dimensiones aproximadas confiables y archivos listos para tu software 3D o laminador.",
+        "Para empezar, prueba con un objeto mate que puedas rodear. Así aprenderás a reconocer qué zonas necesitan otra pasada.",
       steps: [
         {
           step: "01",
           title: "Elige el modo y ajusta la captura",
           summary:
-            "Antes de pulsar Empezar, define si vas a escanear una pieza individual o un espacio completo y selecciona suavizado y decimación.",
+            "Abre Escanear, elige Objeto y permite el acceso a la cámara. En 1.0.6, elige el escaneo rápido LiDAR para seguir estos pasos.",
           bullets: [
-            "Modo objeto: ideal para piezas, envases, zapatos, esculturas o mobiliario mediano.",
-            "Modo habitación: captura muros, esquinas, pisos y referencias de interiores.",
-            "Activa Captura de textura si necesitas color fotográfico en USDZ, OBJ o PLY.",
+            "Activa la captura de textura para guardar el color de la superficie.",
+            "Para practicar, usa una pieza mate mediana con bordes reconocibles.",
+            "Si vas a capturar un espacio completo, cambia a Habitación antes de empezar.",
           ],
           recommendedSettingLabel: "Configuración inicial sugerida",
           recommendedSettingValue: "Resolución Medio · Decimación Media",
@@ -376,9 +279,9 @@ export const translations: Record<Lang, Translations> = {
           summary:
             "Mantén una distancia estable y una velocidad constante para que el sensor LiDAR fusione bien las caras y los bordes.",
           bullets: [
-            "Usa luz uniforme; activa el flash integrado si el entorno está oscuro.",
-            "Da una vuelta completa alrededor y añade una pasada ligeramente más alta.",
-            "La app te avisa automáticamente si te acercas al tamaño máximo guardable.",
+            "Da una vuelta completa a media altura. Repite un poco más arriba para ver la parte superior.",
+            "Con luz uniforme verás mejor las texturas. Evita apuntar directamente hacia una ventana.",
+            "Al terminar, guarda la captura con un nombre fácil de encontrar en la galería.",
           ],
           recommendedSettingLabel: "Distancia recomendada",
           recommendedSettingValue: "30–150 cm del objeto o superficie",
@@ -389,12 +292,12 @@ export const translations: Record<Lang, Translations> = {
           summary:
             "Abre el escaneo en la galería para verificar que no falten zonas clave ni haya agujeros antes de llevarlo a tu computadora.",
           bullets: [
-            "Alterna Sólido, Wireframe y Puntos para detectar ruido o bordes abiertos.",
-            "Abre Asistente CAD para consultar ancho × alto × fondo aproximados y puntuación.",
+            "Consulta el ancho, alto y fondo aproximados en el asistente CAD.",
+            "Alterna Sólido, Alámbrico y Puntos para detectar ruido o bordes abiertos.",
             "Previsualiza la escala física real colocando el modelo con AR Quick Look.",
           ],
-          recommendedSettingLabel: "Buena lectura CAD",
-          recommendedSettingValue: "Puntuación ≥ 64% (Bueno o Excelente)",
+          recommendedSettingLabel: "Última comprobación",
+          recommendedSettingValue: "Contrasta una medida con el objeto real",
         },
         {
           step: "04",
@@ -402,7 +305,7 @@ export const translations: Record<Lang, Translations> = {
           summary:
             "Elige entre cinco formatos o genera un video giratorio y compártelo por AirDrop, Archivos, correo o apps compatibles.",
           bullets: [
-            "STL en milímetros para laminadores de impresión 3D.",
+            "Elige STL para impresión y comprueba la escala. Desde 1.0.6 se guarda en milímetros.",
             "USDZ para AR Quick Look y CAD JSON para documentar dimensiones.",
             "Ajusta la calidad de exportación (Baja 25%, Media 60%, Alta 100%) según el peso deseado.",
           ],
@@ -444,29 +347,9 @@ export const translations: Record<Lang, Translations> = {
             "Escala el archivo saliente al exportar (25%, 60% o 100% de la geometría guardada) sin alterar tu escaneo original en la biblioteca.",
         },
       ],
-      tipsTitle: "Consejos de campo para mejores escaneos LiDAR",
-      tipsSubtitle: "Técnicas prácticas según el material y la geometría que necesitas capturar.",
-      tips: [
-        {
-          title: "Vidrio, espejos y plástico brillante",
-          body: "El pulso infrarrojo del LiDAR atraviesa o rebota en superficies transparentes o especulares. Para mejores resultados, coloca cinta mate temporal o polvo lavable en la pieza durante la captura.",
-        },
-        {
-          title: "Objetos oscuros o sin textura",
-          body: "Los materiales negro mate absorben luz infrarroja y reducen contraste visual. Aumenta la iluminación ambiental lateral y mueve el iPhone más despacio sin sacudir la muñeca.",
-        },
-        {
-          title: "Cuándo usar Decimación «Ninguna»",
-          body: "Si vas a calcar curvas en Fusion 360, Rhino o Blender, guarda con Decimación Ninguna para conservar el 100% de los triángulos capturados y reduce solo al exportar si el archivo pesa demasiado.",
-        },
-        {
-          title: "Verificación antes de fabricar",
-          body: "Usa el perfil CAD JSON como guía rápida de proporción y orientación. Para encajes, roscas o tolerancias menores a ±1 mm, confirma siempre las cotas críticas con vernier o calibrador físico.",
-        },
-      ],
     },
     exports: {
-      title: "Cinco formatos reales para cada flujo 3D",
+      title: "¿Qué formato te conviene?",
       subtitle:
         "Selecciona un formato para ver unidades, software compatible, comportamiento de malla y un ejemplo real de salida.",
       unitsLabel: "Unidades",
@@ -479,13 +362,13 @@ export const translations: Record<Lang, Translations> = {
           name: "STL",
           ext: ".stl",
           tagline: "Estándar binario para impresión 3D a tamaño real.",
-          units: "Milímetros (mm)",
+          units: "Milímetros desde 1.0.6",
           bestFor: "Slicers, soportes, maquetas y piezas de referencia.",
           qualityNote: "Usa Calidad Alta (100%) para preservar aristas y huecos.",
           details: [
-            "Convierte automáticamente de metros (ARKit) a milímetros reales.",
-            "Conserva orientación de caras (winding), normales y longitud binaria exacta.",
-            "Una pieza de 10 cm se importa como 100 mm en tu laminador sin reescalar.",
+            "Desde la versión 1.0.6, el STL usa milímetros. En versiones anteriores se guardaba en metros.",
+            "Comprueba si hay caras abiertas en tu laminador antes de imprimir.",
+            "Una pieza de 10 cm debería medir 100 mm en el laminador.",
           ],
           software: ["Bambu Studio", "PrusaSlicer", "UltiMaker Cura", "OrcaSlicer", "Fusion 360"],
           previewLabel: "Conversión de escala al exportar STL",
@@ -600,29 +483,6 @@ end_header`,
 }`,
         },
       ],
-      useCasesTitle: "Para qué se usa hoy en día",
-      useCases: [
-        {
-          title: "Impresión 3D y refacciones",
-          body: "Captura piezas rotas, carcasas o soportes para modelar reemplazos con la escala correcta en el slicer.",
-          formatTag: "STL (mm)",
-        },
-        {
-          title: "Referencia CAD e ingeniería",
-          body: "Llévate un volumen base aproximado con dimensiones orientadas antes de dibujar croquis precisos.",
-          formatTag: "OBJ + CAD JSON",
-        },
-        {
-          title: "Arquitectura e interiores",
-          body: "Documenta cuartos, mobiliario y distribuciones rápidas en campo sin depender de datos móviles.",
-          formatTag: "USDZ + Modo habitación",
-        },
-        {
-          title: "Contenido 3D y AR",
-          body: "Presenta objetos reales en AR Quick Look o exporta un video giratorio de 360° directo desde tu teléfono.",
-          formatTag: "USDZ + Video 360°",
-        },
-      ],
     },
     compatibility: {
       title: "Requisitos y dispositivos compatibles",
@@ -660,15 +520,15 @@ end_header`,
         },
       ],
       nonLidarNote:
-        "Los iPhone y iPad sin sensor LiDAR pueden abrir la app y revisar escaneos importados o de ejemplo, pero no capturar nuevas mallas LiDAR en vivo.",
+        "Sin LiDAR puedes entrar a la galería local y a los ajustes. Para realizar una captura nueva necesitas un equipo con LiDAR y permiso de cámara.",
     },
     faq: {
       title: "Preguntas frecuentes",
       subtitle: "Respuestas directas sobre precio, precisión, privacidad y compatibilidad.",
       items: [
         {
-          q: "¿AI Scan 3D es gratis o tiene suscripción?",
-          a: "AI Scan 3D v1.0.6 es completamente gratis. No incluye suscripciones, compras dentro de la app, anuncios ni requiere crear una cuenta.",
+          q: "¿Cuánto cuesta AI Scan 3D?",
+          a: "AI Scan 3D se compra una sola vez en App Store. Abre la ficha para consultar el precio de tu país. No necesitas una suscripción ni una cuenta en la app.",
         },
         {
           q: "¿Qué tan precisas son las medidas del Asistente CAD?",
@@ -695,18 +555,18 @@ end_header`,
     download: {
       title: "Descarga AI Scan 3D y empieza tu primer escaneo",
       subtitle:
-        "Escanea el código QR desde tu iPhone o iPad con LiDAR, o abre el enlace directo en el App Store.",
-      ctaPrimary: "Descargar en el App Store",
-      ctaCopy: "Copiar enlace del App Store",
+        "Escanea el código QR desde tu iPhone o iPad con LiDAR o abre el enlace directo a App Store.",
+      ctaPrimary: "Ver en App Store",
+      ctaCopy: "Copiar enlace de App Store",
       copied: "Enlace copiado al portapapeles",
-      qrHeading: "Escanea para instalar",
-      qrCaption: "Compatible con la app Cámara nativa de iOS y iPadOS.",
+      qrHeading: "Abre la ficha con el QR",
+      qrCaption: "Abre la cámara de tu iPhone o iPad y toca el enlace que aparece.",
       qrAriaLabel: "Código QR grande para descargar AI Scan 3D desde el App Store",
       directLinkLabel: "Enlace directo:",
-      specs: ["v1.0.6", "iOS 17+", "Gratis", "Sin cuenta", "100% local", "6 idiomas"],
+      specs: ["LiDAR", "iOS 17+", "Compra única", "Sin cuenta", "Procesamiento local", "6 idiomas"],
     },
     footer: {
-      tagline: "Escáner LiDAR 3D en el dispositivo para referencias CAD, impresión 3D en mm y AR Quick Look.",
+      tagline: "Escanea con LiDAR y revisa tus modelos en el iPhone o iPad.",
       productHeading: "Producto",
       resourcesHeading: "Recursos",
       legalHeading: "Legal y soporte",
@@ -738,7 +598,7 @@ end_header`,
         },
         {
           title: "El STL se ve demasiado grande o pequeño",
-          body: "Actualiza a v1.0.6 para exportar STL en milímetros reales. En otros programas como Blender, recuerda que OBJ, PLY y USDZ se exportan en metros.",
+          body: "Comprueba una medida conocida al importar. A partir de 1.0.6 el STL se genera en milímetros. Si tu archivo anterior se abre mil veces más pequeño, indica que sus unidades de origen son metros.",
         },
         {
           title: "La malla muestra huecos o ruido en vidrio/metal",
@@ -810,7 +670,7 @@ end_header`,
     meta: {
       title: "AI Scan 3D — On-Device LiDAR 3D Scanner for iPhone & iPad",
       description:
-        "Turn your LiDAR-equipped iPhone or iPad Pro into a private, on-device 3D scanner. Approximate CAD references, STL in real millimetres, USDZ, OBJ, PLY, and CAD JSON. Free with no account.",
+        "Scan objects and rooms with LiDAR on iPhone and iPad. Learn to capture a model, check dimensions and pick an export format in AI Scan 3D.",
     },
     skipToContent: "Skip to main content",
     nav: {
@@ -827,23 +687,34 @@ end_header`,
       languageLabel: "Language",
     },
     hero: {
-      chip: "iOS 17+ · On-device LiDAR · Free",
-      title: "Scan in 3D on your iPhone. Export at real scale.",
-      subtitle:
-        "Capture objects and rooms with the LiDAR Scanner, review approximate CAD-ready bounds, and export STL in millimetres, USDZ, OBJ, PLY, or CAD JSON without uploading scans to the cloud.",
-      primaryCta: "Download on the App Store",
-      secondaryCta: "How to use the app",
-      qrTitle: "Direct install",
-      qrSubtitle: "Point your iPhone or iPad camera at this code to open AI Scan 3D on the App Store.",
+      chip: "LiDAR for iPhone and iPad Pro · iOS 17+",
       qrAriaLabel: "QR code to download AI Scan 3D on the App Store (id6762030292)",
-      copyLink: "Copy link",
-      copied: "Link copied",
-      formerNameNote: "Formerly VoxelScan · v1.0.6",
       showcaseLabel: "Real AI Scan 3D views",
       playVideo: "Play demo",
       pauseVideo: "Pause demo",
       videoLabel: "AI Scan 3D preview video on iPhone",
       tabs: [
+        {
+          id: "model",
+          label: "3D view",
+          deviceTag: "Object viewer",
+          captionTitle: "What did your scan include?",
+          captionBody: "If the app separates the object, switch between Object and Full Scan. Check whether the table affects the approximate dimensions in the CAD assistant.",
+        },
+        {
+          id: "mesh",
+          label: "Mesh",
+          deviceTag: "Wireframe view",
+          captionTitle: "Find gaps before you export",
+          captionBody: "Zoom in on a thin edge. A break where the surface should be continuous calls for another angle. Switch to Points to see the vertex distribution.",
+        },
+        {
+          id: "share",
+          label: "Export",
+          deviceTag: "Sharing options",
+          captionTitle: "Choose what others receive",
+          captionBody: "Choose OBJ, STL or PLY to share just the detected object. Select Full Scan for USDZ or CAD JSON. Check the exported copy before you send it.",
+        },
         {
           id: "iphone",
           label: "iPhone Pro",
@@ -869,76 +740,27 @@ end_header`,
           id: "video",
           label: "Demo video",
           deviceTag: "Preview · 15 s",
-          captionTitle: "The full workflow in motion",
-          captionBody: "See live capture guidance, 3D inspection, and export ready for AR Quick Look or 3D printing.",
+          captionTitle: "Get to know the controls",
+          captionBody: "See where to find the scanning modes and settings for your next capture.",
         },
       ],
     },
     benefits: {
-      title: "Built for real geometry workflows, not gimmicks",
-      subtitle:
-        "Every tool in AI Scan 3D solves a real step between scanning a physical object and opening it inside your slicer, CAD app, or AR scene.",
-      cad: {
-        badge: "On-device CAD Assist",
-        title: "Measure the object, not the whole desk or wall",
-        body:
-          "In Object mode, CAD analysis detects flat supporting surfaces (floor, desk, shelf), isolates the primary shape near the center, and computes its oriented width × height × depth bounds alongside a 0–100 readiness score and CAD JSON profile.",
-        points: [
-          "Separates a mug from a desk or a chair from the floor automatically.",
-          "Orientation-independent width and depth from the tightest base box.",
-          "Readiness score and grade (Excellent, Good, Rough, Limited).",
-        ],
-        truthNote:
-          "Product truth: measurements are approximate LiDAR references computed on-device, not industrial STEP tolerances. Verify critical manufacturing dimensions with a caliper or tape measure.",
-        demoObject: "Ceramic mug · Object mode",
-        demoDims: "96 × 104 × 84 mm",
-        demoScoreLabel: "CAD Readiness",
-        demoScore: "86% · Excellent",
-        demoSourceLabel: "Measurement source",
-        demoSource: "Isolated object · oriented bounds",
-      },
-      stl: {
-        badge: "3D Printing · v1.0.6",
-        title: "STL export in real millimetres",
-        body:
-          "STL files carry no unit, and slicers like Bambu Studio, PrusaSlicer, and Cura read every number as millimetres. AI Scan 3D automatically converts from metres to millimetres while preserving outlines and holes during decimation.",
-        beforeLabel: "Before (metres)",
-        afterLabel: "Now (STL in mm)",
-        note: "A 10 cm part opens as 100 mm, ready to slice or check. OBJ, PLY, and USDZ keep metres.",
-      },
-      privacy: {
-        badge: "Private by design",
-        title: "No cloud, no account, no telemetry",
-        body:
-          "LiDAR reconstruction, CAD analysis, mesh exports, and 360° preview videos all run locally on your iPhone or iPad. Works offline in workshops, job sites, and labs.",
-        pills: ["Local processing", "No sign-in", "No ads", "No hidden purchases"],
-      },
-      viewer: {
-        badge: "Inspect & present",
-        title: "3D viewer, AR Quick Look & 360° video",
-        body:
-          "Switch between Solid, Wireframe, and Points to audit your mesh before exporting. Place the model at real scale with AR Quick Look or render a shareable turntable clip.",
-        modes: ["Solid", "Wireframe", "Points", "AR Quick Look", "360° Video"],
-        imageAlt: "Local 3D scan gallery inside AI Scan 3D on iPhone Duo",
-      },
-      devices: {
-        badge: "Native Apple ecosystem",
-        title: "Ready for iPhone, iPad Pro & iPhone Duo",
-        body:
-          "Six-language interface with instant in-app switching and accessible text scaling. Includes an automatic size-limit notice so long scans never fail silently on save.",
-        langsLabel: "Languages included in-app:",
-      },
+      title: "Inspect a piece from every angle",
+      subtitle: "Rotate a model in Gallery, find missed areas and choose what to share. Preview of the viewer in version 1.0.6.",
+      privacy: "Capture and processing happen on your device. You choose which files to share.",
+      languages: "The app is available in six languages.",
     },
     guide: {
-      title: "How to use AI Scan 3D step by step",
+      title: "Your first scan, step by step",
       subtitle:
-        "Four practical steps for cleaner meshes, reliable approximate bounds, and exports ready for your slicer or CAD software.",
+        "Start with a matte object you can walk around. Learn to spot the surfaces that need another pass.",
       steps: [
         {
           step: "01",
           title: "Choose mode & capture settings",
           summary:
-            "Pick whether you are scanning a single object or an entire room, then tune smoothing and mesh decimation before starting.",
+            "Open Scan, choose Object and allow camera access. In 1.0.6, use Quick LiDAR Scan for these steps.",
           bullets: [
             "Object Mode: best for parts, enclosures, shoes, sculptures, and medium furniture.",
             "Room Mode: captures walls, corners, floors, and interior spatial references.",
@@ -953,9 +775,9 @@ end_header`,
           summary:
             "Keep a steady distance and smooth pace so LiDAR aligns edges and surfaces cleanly without drift.",
           bullets: [
-            "Use even lighting; toggle the built-in flash in dim spaces.",
-            "Walk a full 360° loop and add a slightly higher pass for top surfaces.",
-            "An automatic warning stops growth before reaching the maximum saveable scan size.",
+            "Walk around the object once, then repeat the pass from a higher angle.",
+            "Use even lighting and avoid pointing directly at a window.",
+            "Finish the scan and give it a name you can find in Gallery.",
           ],
           recommendedSettingLabel: "Recommended range",
           recommendedSettingValue: "30–150 cm from the target surface",
@@ -970,8 +792,8 @@ end_header`,
             "Open CAD Assist for approximate width × height × depth and readiness score.",
             "Check physical scale in your room with AR Quick Look.",
           ],
-          recommendedSettingLabel: "Strong CAD readiness",
-          recommendedSettingValue: "Score ≥ 64% (Good or Excellent)",
+          recommendedSettingLabel: "Final check",
+          recommendedSettingValue: "Compare a dimension with the actual object",
         },
         {
           step: "04",
@@ -979,7 +801,7 @@ end_header`,
           summary:
             "Choose from five formats or a turntable video and share via AirDrop, Files, Mail, or any compatible app.",
           bullets: [
-            "STL in millimetres for 3D printing slicers.",
+            "Choose STL for the slicer and check the scale. Version 1.0.6 starts writing millimetres.",
             "USDZ for AR Quick Look and CAD JSON for structured dimensions.",
             "Select export quality (Low 25%, Medium 60%, High 100%) without modifying your original scan.",
           ],
@@ -1021,29 +843,9 @@ end_header`,
             "Scales exported output (25%, 60%, or 100% of stored geometry) while keeping the original scan untouched.",
         },
       ],
-      tipsTitle: "Field-tested LiDAR scanning tips",
-      tipsSubtitle: "Practical guidance for tricky materials and high-confidence reference models.",
-      tips: [
-        {
-          title: "Glass, mirrors & glossy plastic",
-          body: "Infrared LiDAR passes through or reflects off transparent and mirror-like surfaces. Apply temporary matte tape or washable spray for cleaner geometry.",
-        },
-        {
-          title: "Dark or featureless objects",
-          body: "Matte black absorbs infrared light and reduces visual tracking contrast. Add soft side lighting and move slowly around the object.",
-        },
-        {
-          title: "When to pick Decimation “None”",
-          body: "For curve tracing in Fusion 360, Rhino, or Blender, keep Decimation at None to preserve 100% of captured triangles, then lighten only at export if needed.",
-        },
-        {
-          title: "Verify before fabricating",
-          body: "Treat CAD JSON as a fast proportion and orientation reference. Always confirm critical fits, holes, and tolerances under ±1 mm with calipers.",
-        },
-      ],
     },
     exports: {
-      title: "Five real formats for every 3D workflow",
+      title: "Which format fits your project?",
       subtitle:
         "Select a format to inspect units, compatible software, mesh behavior, and a real sample output.",
       unitsLabel: "Units",
@@ -1056,13 +858,13 @@ end_header`,
           name: "STL",
           ext: ".stl",
           tagline: "Binary 3D printing standard exported at real scale.",
-          units: "Millimetres (mm)",
+          units: "Millimetres from 1.0.6",
           bestFor: "Slicers, brackets, prototypes, and fit-check references.",
           qualityNote: "Use High quality (100%) to keep outlines and holes crisp.",
           details: [
-            "Automatically converts ARKit metres to real-world millimetres.",
-            "Preserves triangle winding, normal direction, and binary byte length.",
-            "A 10 cm part opens as 100 mm in slicers without manual rescaling.",
+            "STL uses millimetres from 1.0.6. Earlier versions used metres.",
+            "Check the mesh for open faces before printing.",
+            "A 10 cm part should read 100 mm in your slicer.",
           ],
           software: ["Bambu Studio", "PrusaSlicer", "UltiMaker Cura", "OrcaSlicer", "Fusion 360"],
           previewLabel: "Scale conversion on STL export",
@@ -1177,29 +979,6 @@ end_header`,
 }`,
         },
       ],
-      useCasesTitle: "Common workflows",
-      useCases: [
-        {
-          title: "3D printing & spares",
-          body: "Capture broken brackets or housings and open them at true scale inside your slicer.",
-          formatTag: "STL (mm)",
-        },
-        {
-          title: "CAD reference & engineering",
-          body: "Bring oriented approximate dimensions into CAD before sketching final precision parts.",
-          formatTag: "OBJ + CAD JSON",
-        },
-        {
-          title: "Architecture & interiors",
-          body: "Record rooms, furniture, and spatial layouts offline right from the site.",
-          formatTag: "USDZ + Room Mode",
-        },
-        {
-          title: "Creative 3D & AR",
-          body: "Preview objects in AR Quick Look or share a clean 360° turntable video.",
-          formatTag: "USDZ + 360° Video",
-        },
-      ],
     },
     compatibility: {
       title: "Requirements & compatible devices",
@@ -1237,15 +1016,15 @@ end_header`,
         },
       ],
       nonLidarNote:
-        "Devices without LiDAR can open the app and inspect sample or imported scans, but cannot capture live LiDAR meshes.",
+        "Without LiDAR you can open your local gallery and settings. New scans require LiDAR and camera access.",
     },
     faq: {
       title: "Frequently asked questions",
       subtitle: "Clear answers about pricing, accuracy, privacy, and devices.",
       items: [
         {
-          q: "Is AI Scan 3D free or subscription-based?",
-          a: "AI Scan 3D v1.0.6 is completely free. There are no subscriptions, in-app purchases, ads, or account sign-ins.",
+          q: "How much does AI Scan 3D cost?",
+          a: "AI Scan 3D is a one-time purchase. The App Store shows the price in your region. No subscription or in-app account is required.",
         },
         {
           q: "How accurate are CAD Assist dimensions?",
@@ -1275,14 +1054,14 @@ end_header`,
       ctaPrimary: "Download on the App Store",
       ctaCopy: "Copy App Store link",
       copied: "Link copied to clipboard",
-      qrHeading: "Scan to install",
+      qrHeading: "Open in the App Store",
       qrCaption: "Works with the built-in iOS and iPadOS Camera app.",
       qrAriaLabel: "Large QR code to download AI Scan 3D from the App Store",
       directLinkLabel: "Direct link:",
-      specs: ["v1.0.6", "iOS 17+", "Free", "No account", "100% local", "6 languages"],
+      specs: ["LiDAR", "iOS 17+", "One-time purchase", "No account", "On-device processing", "6 languages"],
     },
     footer: {
-      tagline: "On-device LiDAR 3D scanner for CAD references, real-scale STL printing, and AR Quick Look.",
+      tagline: "Scan with LiDAR and review your models on iPhone or iPad.",
       productHeading: "Product",
       resourcesHeading: "Resources",
       legalHeading: "Legal & support",
@@ -1314,7 +1093,7 @@ end_header`,
         },
         {
           title: "STL appears too small or large",
-          body: "Update to v1.0.6 for millimetre STL export. OBJ, PLY, and USDZ remain in metres.",
+          body: "Check a known dimension on import. STL uses millimetres from 1.0.6 onward. If an older file opens a thousand times too small, set its source units to metres.",
         },
         {
           title: "Mesh holes on glass or glossy metal",
@@ -1386,7 +1165,7 @@ end_header`,
     meta: {
       title: "AI Scan 3D — Scanner LiDAR 3D sur iPhone et iPad",
       description:
-        "Transformez votre iPhone ou iPad Pro LiDAR en scanner 3D privé sur l'appareil. Références CAD approximatives, STL en millimètres, USDZ, OBJ, PLY et CAD JSON. Gratuit et sans compte.",
+        "Numérisez des objets et des pièces avec le LiDAR de votre iPhone ou iPad. Apprenez à vérifier les dimensions et à choisir un format d’export dans AI Scan 3D.",
     },
     skipToContent: "Aller au contenu principal",
     nav: {
@@ -1403,23 +1182,34 @@ end_header`,
       languageLabel: "Langue",
     },
     hero: {
-      chip: "iOS 17+ · LiDAR local · Gratuit",
-      title: "Scannez en 3D sur iPhone. Exportez à l'échelle réelle.",
-      subtitle:
-        "Capturez objets et pièces avec le capteur LiDAR, consultez des dimensions approximatives prêtes pour la CAO et exportez STL en millimètres, USDZ, OBJ, PLY ou CAD JSON hors ligne.",
-      primaryCta: "Télécharger sur l'App Store",
-      secondaryCta: "Comment utiliser l'app",
-      qrTitle: "Installation directe",
-      qrSubtitle: "Scannez avec l'appareil photo de votre iPhone ou iPad pour ouvrir AI Scan 3D.",
+      chip: "LiDAR pour iPhone et iPad Pro · iOS 17+",
       qrAriaLabel: "Code QR pour télécharger AI Scan 3D sur l'App Store (id6762030292)",
-      copyLink: "Copier le lien",
-      copied: "Lien copié",
-      formerNameNote: "Anciennement VoxelScan · v1.0.6",
       showcaseLabel: "Vues réelles de AI Scan 3D",
       playVideo: "Lire la démo",
       pauseVideo: "Mettre en pause",
       videoLabel: "Vidéo d'aperçu AI Scan 3D sur iPhone",
       tabs: [
+        {
+          id: "model",
+          label: "Vue 3D",
+          deviceTag: "Vue de l’objet",
+          captionTitle: "Que contient le scan ?",
+          captionBody: "Si la détection réussit, alternez entre Objet et Scan complet. Vérifiez si la table influence les dimensions approximatives dans l’assistant CAO.",
+        },
+        {
+          id: "mesh",
+          label: "Maillage",
+          deviceTag: "Vue filaire",
+          captionTitle: "Repérez les trous avant l’export",
+          captionBody: "Zoomez sur un bord fin. Si le maillage est interrompu, reprenez la capture sous un autre angle. Passez au mode Points pour voir la répartition des sommets.",
+        },
+        {
+          id: "share",
+          label: "Exporter",
+          deviceTag: "Options de partage",
+          captionTitle: "Choisissez les éléments à partager",
+          captionBody: "Choisissez OBJ, STL ou PLY pour partager uniquement l’objet détecté. Pour USDZ ou CAD JSON, choisissez le scan complet. Vérifiez le fichier avant l’envoi.",
+        },
         {
           id: "iphone",
           label: "iPhone Pro",
@@ -1445,74 +1235,25 @@ end_header`,
           id: "video",
           label: "Démo vidéo",
           deviceTag: "Aperçu · 15 s",
-          captionTitle: "Tout le flux en action",
-          captionBody: "Découvrez la capture, l'inspection 3D et l'export prêt pour AR Quick Look ou l'impression 3D.",
+          captionTitle: "Découvrez les commandes",
+          captionBody: "Repérez les modes de numérisation et les réglages utiles pour la prochaine capture.",
         },
       ],
     },
     benefits: {
-      title: "Conçue pour de vrais flux géométriques",
-      subtitle:
-        "Chaque fonction relie concrètement la capture physique à vos logiciels d'impression 3D, CAO ou réalité augmentée.",
-      cad: {
-        badge: "Assistant CAO local",
-        title: "Mesurez l'objet, pas la table ni le mur",
-        body:
-          "En mode Objet, l'analyse CAO isole la forme principale au-dessus des surfaces planes (sol, bureau, étagère), calcule une boîte orientée et produit un score de préparation (0–100) avec export CAD JSON.",
-        points: [
-          "Sépare automatiquement une tasse du bureau ou une chaise du sol.",
-          "Largeur et profondeur indépendantes de l'orientation de l'objet.",
-          "Score de qualité (Excellent, Bon, Préliminaire, Limité).",
-        ],
-        truthNote:
-          "Précision : mesures LiDAR approximatives calculées localement, non équivalentes à des tolérances industrielles STEP. Vérifiez les cotes critiques au pied à coulisse.",
-        demoObject: "Tasse en céramique · Mode Objet",
-        demoDims: "96 × 104 × 84 mm",
-        demoScoreLabel: "Préparation CAO",
-        demoScore: "86 % · Excellent",
-        demoSourceLabel: "Source de mesure",
-        demoSource: "Objet isolé · boîte orientée",
-      },
-      stl: {
-        badge: "Impression 3D · v1.0.6",
-        title: "Export STL en millimètres réels",
-        body:
-          "Les fichiers STL n'intègrent pas d'unité et les slicers lisent les valeurs en millimètres. AI Scan 3D convertit automatiquement depuis les mètres et préserve contours et trous lors de la décimation.",
-        beforeLabel: "Avant (mètres)",
-        afterLabel: "Maintenant (STL mm)",
-        note: "Une pièce de 10 cm s'ouvre à 100 mm. OBJ, PLY et USDZ restent en mètres.",
-      },
-      privacy: {
-        badge: "Confidentialité native",
-        title: "Zéro cloud, zéro compte, zéro suivi",
-        body:
-          "Reconstruction LiDAR, analyse CAO, exports et vidéos 360° s'exécutent sur votre appareil, même hors ligne.",
-        pills: ["Traitement local", "Sans compte", "Sans pub", "Gratuit"],
-      },
-      viewer: {
-        badge: "Inspection 3D",
-        title: "Visionneuse 3D, AR Quick Look & vidéo 360°",
-        body:
-          "Basculez entre Solide, Filaire et Points, visualisez à l'échelle réelle en AR ou partagez une vidéo rotative.",
-        modes: ["Solide", "Filaire", "Points", "AR Quick Look", "Vidéo 360°"],
-        imageAlt: "Galerie locale AI Scan 3D sur iPhone Duo",
-      },
-      devices: {
-        badge: "Écosystème Apple",
-        title: "iPhone, iPad Pro et iPhone Duo",
-        body:
-          "Six langues intégrées avec changement instantané dans Réglages et alerte automatique de limite de taille.",
-        langsLabel: "Langues incluses :",
-      },
+      title: "Examinez l’objet sous tous les angles",
+      subtitle: "Faites pivoter le modèle dans la galerie, repérez les zones manquantes et choisissez quoi partager. Aperçu du visualiseur de la version 1.0.6 en anglais.",
+      privacy: "La capture et le traitement restent sur votre appareil. Vous choisissez les fichiers à partager.",
+      languages: "L’app est disponible en six langues.",
     },
     guide: {
       title: "Comment utiliser AI Scan 3D",
-      subtitle: "Quatre étapes concrètes pour obtenir des maillages propres et exploitables.",
+      subtitle: "Commencez par un objet mat dont vous pouvez faire le tour. Repérez ensuite les surfaces à revoir.",
       steps: [
         {
           step: "01",
           title: "Choisissez le mode et les réglages",
-          summary: "Sélectionnez Objet ou Pièce puis réglez le lissage et la décimation.",
+          summary: "Ouvrez Scanner, choisissez Objet et autorisez la caméra. En 1.0.6, choisissez le scan LiDAR rapide pour cet exercice.",
           bullets: [
             "Mode Objet : pièces, boîtiers, objets du quotidien.",
             "Mode Pièce : murs, angles et références intérieures.",
@@ -1526,9 +1267,9 @@ end_header`,
           title: "Tournez lentement à 30–150 cm",
           summary: "Gardez une distance régulière et une lumière homogène autour de la scène.",
           bullets: [
-            "Activez le flash si la pièce est sombre.",
+            "Utilisez une lumière uniforme et évitez de viser directement une fenêtre.",
             "Faites un tour à 360° plus une passe légèrement au-dessus.",
-            "Alerte automatique avant d'atteindre la taille maximale.",
+            "Terminez et donnez au scan un nom facile à retrouver dans la galerie.",
           ],
           recommendedSettingLabel: "Distance idéale",
           recommendedSettingValue: "30–150 cm de la surface",
@@ -1542,15 +1283,15 @@ end_header`,
             "Consultez le score CAO et les dimensions approximatives.",
             "Testez l'échelle réelle avec AR Quick Look.",
           ],
-          recommendedSettingLabel: "Score recommandé",
-          recommendedSettingValue: "≥ 64 % (Bon ou Excellent)",
+          recommendedSettingLabel: "Dernier contrôle",
+          recommendedSettingValue: "Comparez une dimension à l’objet réel",
         },
         {
           step: "04",
           title: "Exportez au bon format",
           summary: "Partagez via AirDrop, Fichiers ou e-mail en 5 formats ou vidéo 360°.",
           bullets: [
-            "STL en millimètres pour vos slicers 3D.",
+            "Vérifiez l’échelle du STL. Le fichier est en millimètres depuis la version 1.0.6.",
             "USDZ pour AR Quick Look et CAD JSON pour documenter.",
             "Qualité ajustable (Basse 25 %, Moyenne 60 %, Haute 100 %).",
           ],
@@ -1587,26 +1328,6 @@ end_header`,
           effect: "Adapte le poids exporté (25 %, 60 %, 100 %) sans altérer l'original.",
         },
       ],
-      tipsTitle: "Conseils pratiques sur le terrain",
-      tipsSubtitle: "Optimisez vos scans selon les matériaux.",
-      tips: [
-        {
-          title: "Verre, miroirs et plastiques brillants",
-          body: "Ajoutez du ruban mat temporaire pour éviter les réflexions infrarouges.",
-        },
-        {
-          title: "Objets très sombres",
-          body: "Éclairez latéralement et déplacez l'iPhone plus lentement.",
-        },
-        {
-          title: "Décimation « Aucune »",
-          body: "Conserve 100 % des triangles pour le tracé CAO dans Fusion 360, Rhino ou Blender.",
-        },
-        {
-          title: "Vérification finale",
-          body: "Contrôlez toujours les cotes fonctionnelles inférieures à ±1 mm avec un pied à coulisse.",
-        },
-      ],
     },
     exports: {
       title: "Cinq formats pour chaque workflow 3D",
@@ -1621,13 +1342,13 @@ end_header`,
           name: "STL",
           ext: ".stl",
           tagline: "Standard binaire d'impression 3D à taille réelle.",
-          units: "Millimètres (mm)",
+          units: "Millimètres dès la version 1.0.6",
           bestFor: "Slicers, supports et prototypes.",
           qualityNote: "Qualité Haute (100 %) conseillée.",
           details: [
-            "Conversion automatique de mètres en millimètres réels.",
-            "Orientation et normales préservées.",
-            "10 cm s'ouvre directement à 100 mm.",
+            "À partir de la version 1.0.6, le STL passe des mètres aux millimètres.",
+            "Vérifiez que le maillage est fermé avant l’impression.",
+            "Une pièce de 10 cm doit mesurer 100 mm dans le trancheur.",
           ],
           software: ["Bambu Studio", "PrusaSlicer", "Cura", "OrcaSlicer", "Fusion 360"],
           previewLabel: "Conversion d'échelle STL",
@@ -1724,13 +1445,6 @@ end_header`,
 }`,
         },
       ],
-      useCasesTitle: "Usages courants",
-      useCases: [
-        { title: "Impression 3D", body: "Pièces de remplacement à l'échelle réelle.", formatTag: "STL (mm)" },
-        { title: "Référence CAO", body: "Volume de base avant modélisation précise.", formatTag: "OBJ + JSON" },
-        { title: "Architecture", body: "Relevés rapides de pièces hors ligne.", formatTag: "USDZ" },
-        { title: "AR & création", body: "Aperçu immédiat ou vidéo 360°.", formatTag: "USDZ + MP4" },
-      ],
     },
     compatibility: {
       title: "Prérequis et appareils compatibles",
@@ -1773,9 +1487,9 @@ end_header`,
       title: "Questions fréquentes",
       subtitle: "Prix, précision, confidentialité et compatibilité.",
       items: [
-        { q: "L'app est-elle gratuite ?", a: "Oui, v1.0.6 est entièrement gratuite, sans abonnement ni compte." },
+        { q: "Combien coûte AI Scan 3D ?", a: "Vous achetez l’app une seule fois. Consultez le prix de votre région sur l’App Store. Aucun abonnement ni compte dans l’app n’est nécessaire." },
         { q: "Quelle est la précision CAO ?", a: "Dimensions approximatives issues du LiDAR, idéales comme référence. Vérifiez toujours les tolérances critiques au pied à coulisse." },
-        { q: "Pourquoi le STL est-il désormais en millimètres ?", a: "Les slicers lisent le STL en mm ; un objet de 10 cm s'ouvre maintenant directement à 100 mm." },
+        { q: "Pourquoi le STL est-il désormais en millimètres ?", a: "Dès la version 1.0.6, le STL est en millimètres. Vérifiez que 10 cm donnent 100 mm dans le trancheur." },
         { q: "Mes scans quittent-ils l'appareil ?", a: "Non, tout reste local jusqu'à ce que vous partagiez volontairement un export." },
         { q: "Comment scanner du verre ou du métal brillant ?", a: "Appliquez un ruban mat temporaire et scannez lentement avec un éclairage uniforme." },
         { q: "Quelles langues sont disponibles ?", a: "Anglais, espagnol, français, portugais (Brésil), japonais et chinois simplifié." },
@@ -1787,14 +1501,14 @@ end_header`,
       ctaPrimary: "Télécharger sur l'App Store",
       ctaCopy: "Copier le lien App Store",
       copied: "Lien copié",
-      qrHeading: "Scannez pour installer",
+      qrHeading: "Ouvrir dans l’App Store",
       qrCaption: "Compatible avec l'app Appareil photo iOS / iPadOS.",
       qrAriaLabel: "Grand code QR pour télécharger AI Scan 3D sur l'App Store",
       directLinkLabel: "Lien direct :",
-      specs: ["v1.0.6", "iOS 17+", "Gratuit", "Sans compte", "100 % local", "6 langues"],
+      specs: ["LiDAR", "iOS 17+", "Achat unique", "Sans compte", "Traitement local", "6 langues"],
     },
     footer: {
-      tagline: "Scanner LiDAR 3D local pour références CAD, STL en mm et AR Quick Look.",
+      tagline: "Numérisez avec le LiDAR et consultez vos modèles sur iPhone ou iPad.",
       productHeading: "Produit",
       resourcesHeading: "Ressources",
       legalHeading: "Légal & support",
@@ -1816,7 +1530,7 @@ end_header`,
       troubleshootingTitle: "Dépannage rapide",
       troubleshooting: [
         { title: "Caméra inactive", body: "Vérifiez l'autorisation Caméra dans Réglages iOS et la présence du capteur LiDAR." },
-        { title: "Échelle STL incorrecte", body: "Mettez à jour vers v1.0.6 pour l'export en millimètres." },
+        { title: "Échelle STL incorrecte", body: "Vérifiez une dimension connue. Depuis la version 1.0.6, les STL sont en millimètres. Si un ancien fichier apparaît mille fois trop petit, indiquez le mètre comme unité source." },
         { title: "Trous sur surfaces brillantes", body: "Éclairez uniformément et utilisez un ruban mat temporaire." },
         { title: "Arrêt limite de taille", body: "L'app protège le scan avant la limite de sauvegarde ; découpez les grandes pièces." },
       ],

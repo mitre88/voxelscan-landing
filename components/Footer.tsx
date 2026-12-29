@@ -74,7 +74,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/#download" className="hover:text-md-primary">
-                QR &amp; v{APP_INFO.version}
+                QR · {t.nav.download}
               </Link>
             </li>
             <li>

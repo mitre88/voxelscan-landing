@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Lightbulb, SlidersHorizontal } from "lucide-react";
+import { Check, ChevronDown, SlidersHorizontal } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 
 export function HowToUseSection() {
@@ -28,7 +28,7 @@ export function HowToUseSection() {
         {/* Interactive 4-step M3 Stepper */}
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           {/* Step buttons */}
-          <div className="lg:col-span-5 space-y-2.5">
+          <div className="lg:col-span-5 grid grid-cols-4 gap-2 lg:grid-cols-1">
             {t.guide.steps.map((step, idx) => {
               const isSelected = idx === selectedStep;
               return (
@@ -37,7 +37,8 @@ export function HowToUseSection() {
                   type="button"
                   onClick={() => setSelectedStep(idx)}
                   aria-pressed={isSelected}
-                  className={`w-full text-left rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition-colors duration-150 ${
+                  aria-label={step.step + " " + step.title}
+                  className={`w-full text-left rounded-2xl py-2 lg:p-5 flex items-start justify-center lg:justify-start gap-4 transition-colors duration-150 ${
                     isSelected
                       ? "md-active-step"
                       : "bg-md-surface-lowest text-md-on-surface md-border hover:bg-md-surface"
@@ -52,7 +53,7 @@ export function HowToUseSection() {
                   >
                     {step.step}
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 hidden lg:block">
                     <span className="block font-display font-bold text-base sm:text-lg leading-snug">
                       {step.title}
                     </span>
@@ -73,7 +74,7 @@ export function HowToUseSection() {
 
           {/* Active step detail panel */}
           <div
-            key={active.step}
+            aria-live="polite"
             className="md-panel-swap lg:col-span-7 rounded-2xl bg-md-surface-lowest md-border p-6 sm:p-8 space-y-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -81,7 +82,7 @@ export function HowToUseSection() {
                 {active.step} / 04
               </span>
               <span className="text-xs font-semibold px-3 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container">
-                {active.recommendedSettingLabel}: {active.recommendedSettingValue}
+                {active.recommendedSettingLabel} · {active.recommendedSettingValue}
               </span>
             </div>
 
@@ -136,8 +137,8 @@ export function HowToUseSection() {
         </div>
 
         {/* Settings reference — cards on mobile, full table on md+ */}
-        <div className="rounded-2xl bg-md-surface-lowest md-border overflow-hidden">
-          <div className="p-6 sm:p-7 md-divider-b flex items-start gap-3">
+        <details className="group rounded-2xl bg-md-surface-lowest md-border overflow-hidden">
+          <summary className="p-6 sm:p-7 flex items-center cursor-pointer gap-3">
             <SlidersHorizontal
               className="w-5 h-5 text-md-primary flex-shrink-0 mt-0.5"
               aria-hidden="true"
@@ -150,7 +151,8 @@ export function HowToUseSection() {
                 {t.guide.settingsSubtitle}
               </p>
             </div>
-          </div>
+            <ChevronDown size={20} aria-hidden className="ml-auto shrink-0 group-open:rotate-180" />
+          </summary>
 
           {/* Mobile stacked list (no truncated columns) */}
           <div className="md:hidden divide-y divide-md-outline-variant">
@@ -198,41 +200,7 @@ export function HowToUseSection() {
               </tbody>
             </table>
           </div>
-        </div>
-
-        {/* Field-tested Pro Tips */}
-        <div className="space-y-6">
-          <div className="flex items-start gap-3">
-            <Lightbulb
-              className="w-5 h-5 text-md-primary flex-shrink-0 mt-1"
-              aria-hidden="true"
-            />
-            <div>
-              <h3 className="font-display text-2xl font-bold text-md-on-surface">
-                {t.guide.tipsTitle}
-              </h3>
-              <p className="text-sm sm:text-base text-md-on-surface-variant mt-1">
-                {t.guide.tipsSubtitle}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {t.guide.tips.map((tip) => (
-              <article
-                key={tip.title}
-                className="rounded-2xl bg-md-surface-lowest md-border p-5 space-y-2"
-              >
-                <h4 className="font-display font-bold text-base text-md-on-surface">
-                  {tip.title}
-                </h4>
-                <p className="text-sm text-md-on-surface-variant leading-relaxed">
-                  {tip.body}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   );

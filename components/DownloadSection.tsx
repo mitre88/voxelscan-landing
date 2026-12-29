@@ -1,25 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { AppStoreCopy } from "./AppStoreCopy";
 import Image from "next/image";
-import { ArrowDownToLine, Check, Copy, ExternalLink } from "lucide-react";
+import { ArrowDownToLine, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { APP_INFO } from "@/lib/appInfo";
 import { AppStoreQrCode } from "./AppStoreQrCode";
 
 export function DownloadSection() {
   const { t } = useLanguage();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(APP_INFO.appStoreUrl);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
 
   return (
     <section
@@ -27,9 +16,9 @@ export function DownloadSection() {
       className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 md-divider-t"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="rounded-2xl md-surface-primary-tint p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="rounded-2xl md-surface-primary-tint p-4 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left: Brand, Headline, Primary CTA & Specs */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
             <div className="flex items-center gap-3.5">
               <Image
                 src="/images/app-icon.png"
@@ -69,23 +58,7 @@ export function DownloadSection() {
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="md-btn-outlined inline-flex items-center gap-2 px-5 py-3 text-sm bg-md-surface-lowest"
-              >
-                {copied ? (
-                  <Check
-                    className="w-4 h-4 text-md-tertiary"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Copy className="w-4 h-4" aria-hidden="true" />
-                )}
-                <span aria-live="polite">
-                  {copied ? t.download.copied : t.download.ctaCopy}
-                </span>
-              </button>
+              <AppStoreCopy />
             </div>
 
             {/* Direct URL readout */}
@@ -117,9 +90,11 @@ export function DownloadSection() {
           </div>
 
           {/* Right: Crisp Large Scannable QR Card */}
-          <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="rounded-2xl bg-md-surface-lowest md-border p-6 sm:p-7 flex flex-col items-center text-center gap-4 w-full max-w-xs">
-              <AppStoreQrCode size={210} ariaLabel={t.download.qrAriaLabel} />
+          <div className="lg:col-span-5 min-w-0 flex flex-col items-center">
+            <div className="rounded-2xl bg-md-surface-lowest md-border p-4 sm:p-7 flex flex-col items-center text-center gap-4 w-full max-w-xs">
+              <a className="flex max-w-full rounded-2xl" href={APP_INFO.appStoreUrl} target="_blank" rel="noopener noreferrer">
+                <AppStoreQrCode size={210} ariaLabel={t.download.qrAriaLabel} className="max-w-full !h-auto aspect-square" />
+              </a>
               <div className="space-y-1">
                 <p className="font-display font-bold text-base text-md-on-surface">
                   {t.download.qrHeading}
@@ -128,7 +103,7 @@ export function DownloadSection() {
                   {t.download.qrCaption}
                 </p>
               </div>
-              <span className="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-md-surface text-md-on-surface-variant tabular">
+              <span className="font-mono text-[11px] font-semibold px-3 py-1 max-w-full break-all rounded-2xl bg-md-surface text-md-on-surface-variant tabular">
                 apps.apple.com/app/id{APP_INFO.appStoreId}
               </span>
             </div>

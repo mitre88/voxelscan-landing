@@ -1,3 +1,5 @@
+import "./product.css";
+import { Projects, Troubleshooting } from "@/components/FieldGuide";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { BenefitsBentoSection } from "@/components/BenefitsBentoSection";
@@ -14,8 +16,10 @@ export default function Home() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <HeroSection />
+        <Projects />
         <BenefitsBentoSection />
         <HowToUseSection />
+        <Troubleshooting />
         <ExportWorkflowsSection />
         <CompatibilitySection />
         <FaqSection />
