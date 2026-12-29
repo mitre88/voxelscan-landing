@@ -7,10 +7,11 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useTheme } from "@/lib/ThemeContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { studio } from "@/lib/studio";
 import { APP_INFO } from "@/lib/appInfo";
 
 export function Navbar() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,8 +32,10 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
+    { href: "/#projects", label: studio[lang].cases },
     { href: "/#features", label: t.nav.features },
     { href: "/#guide", label: t.nav.guide },
+    { href: "/#tips", label: studio[lang].fixes },
     { href: "/#export", label: t.nav.export },
     { href: "/#compatibility", label: t.nav.compatibility },
     { href: "/support", label: t.nav.support },
@@ -48,7 +51,7 @@ export function Navbar() {
         {t.skipToContent}
       </a>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand */}
         <Link
           href="/"
@@ -70,13 +73,13 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-md-surface-low px-1.5 py-1 md-border"
+          className="hidden xl:flex items-center gap-0.5"
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="px-3.5 py-1.5 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-high rounded-full transition-colors duration-150 whitespace-nowrap"
+              className="px-2.5 py-2.5 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-high rounded-full transition-colors duration-150 whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -119,7 +122,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-sheet"
             aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="lg:hidden w-9 h-9 rounded-full inline-flex items-center justify-center bg-md-surface text-md-on-surface md-border hover:bg-md-surface-high transition-colors duration-150"
+            className="xl:hidden w-9 h-9 rounded-full inline-flex items-center justify-center bg-md-surface text-md-on-surface md-border hover:bg-md-surface-high transition-colors duration-150"
           >
             {menuOpen ? (
               <X className="w-4 h-4" aria-hidden="true" />
@@ -134,7 +137,7 @@ export function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav-sheet"
-          className="lg:hidden mx-3 mb-3 rounded-2xl bg-md-surface-low p-4 md-border"
+          className="xl:hidden max-h-[calc(100dvh-80px)] overflow-y-auto mx-3 mb-3 rounded-2xl bg-md-surface-low p-4 md-border"
           style={{ overscrollBehavior: "contain" }}
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">

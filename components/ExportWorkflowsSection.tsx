@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Braces,
@@ -21,17 +21,31 @@ export function ExportWorkflowsSection() {
   const active =
     t.exports.formats.find((fmt) => fmt.id === activeId) ?? t.exports.formats[0];
 
+  useEffect(() => {
+    const syncFormat = () => {
+      const format = FORMAT_ORDER.find(id => location.hash === `#export-${id}`);
+      if (format) setActiveId(format);
+    };
+    syncFormat();
+    window.addEventListener("hashchange", syncFormat);
+    return () => window.removeEventListener("hashchange", syncFormat);
+  }, []);
+
   const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      setActiveId(FORMAT_ORDER[(idx + 1) % FORMAT_ORDER.length]);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      setActiveId(
-        FORMAT_ORDER[(idx - 1 + FORMAT_ORDER.length) % FORMAT_ORDER.length]
-      );
-    }
+    const last = FORMAT_ORDER.length - 1;
+    const next = { ArrowRight: (idx + 1) % (last + 1), ArrowLeft: idx === 0 ? last : idx - 1, Home: 0, End: last };
+    if (!(e.key in next)) return;
+    e.preventDefault();
+    const id = FORMAT_ORDER[next[e.key as keyof typeof next]];
+    selectFormat(id);
+    document.getElementById(`export-tab-${id}`)?.focus();
   };
+
+  function selectFormat(id: ExportFormatId) {
+    setActiveId(id);
+    if (location.hash.startsWith("#export-"))
+      history.replaceState(history.state, "", `#export-${id}`);
+  }
 
   const formatIcon = (id: ExportFormatId) => {
     switch (id) {
@@ -51,8 +65,10 @@ export function ExportWorkflowsSection() {
   return (
     <section
       id="export"
+      style={{ position: "relative" }}
       className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 md-divider-t"
     >
+      {FORMAT_ORDER.map(id => <span key={id} id={`export-${id}`} aria-hidden className="absolute top-0 scroll-mt-16" />)}
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="max-w-3xl space-y-3">
           <h2 className="md-section-title text-md-on-surface">
@@ -79,9 +95,9 @@ export function ExportWorkflowsSection() {
                   role="tab"
                   id={`export-tab-${fmt.id}`}
                   aria-selected={selected}
-                  aria-controls={`export-panel-${fmt.id}`}
+                  aria-controls="export-panel"
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveId(fmt.id)}
+                  onClick={() => selectFormat(fmt.id)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 ${
                     selected
@@ -109,7 +125,7 @@ export function ExportWorkflowsSection() {
           <div
             key={active.id}
             role="tabpanel"
-            id={`export-panel-${active.id}`}
+            id="export-panel"
             aria-labelledby={`export-tab-${active.id}`}
             className="md-panel-swap rounded-2xl bg-md-surface-low md-border p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start"
           >
@@ -200,33 +216,6 @@ export function ExportWorkflowsSection() {
                 <code>{active.previewCode}</code>
               </pre>
             </div>
-          </div>
-        </div>
-
-        {/* Real use-case strip */}
-        <div className="space-y-5 pt-4">
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-md-on-surface">
-            {t.exports.useCasesTitle}
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {t.exports.useCases.map((uc) => (
-              <article
-                key={uc.title}
-                className="rounded-2xl bg-md-surface-low md-border p-5 flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-1.5">
-                  <h4 className="font-display font-bold text-base text-md-on-surface">
-                    {uc.title}
-                  </h4>
-                  <p className="text-sm text-md-on-surface-variant leading-relaxed">
-                    {uc.body}
-                  </p>
-                </div>
-                <span className="self-start font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container">
-                  {uc.formatTag}
-                </span>
-              </article>
-            ))}
           </div>
         </div>
       </div>

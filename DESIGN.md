@@ -13,7 +13,7 @@ All colors are defined as semantic CSS variables in `app/globals.css` under `:ro
 - `--md-tertiary`, `--md-tertiary-container`, `--md-on-tertiary-container`
 - `--md-error`, `--md-error-container`, `--md-on-error-container`
 
-## Typography (`next/font/google`)
+## Typography (`next/font/local`)
 - **Display**: `Bricolage_Grotesque` (600, 700, 800) — `--font-display`, letter-spacing `-0.025em`, `text-wrap: balance`, Hero `clamp(2.5rem, 4.8vw, 4.5rem)`.
 - **Body / UI**: `Figtree` (400, 500, 600, 700) — `--font-sans`, `text-wrap: pretty`, max prose measure `68ch`.
 - **Technical Specs / CAD JSON**: `JetBrains_Mono` (400, 500, 600) — `--font-mono`, restricted strictly to JSON payloads, dimensions, file extensions, and mesh specs.

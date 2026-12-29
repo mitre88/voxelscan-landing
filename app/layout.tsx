@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import { APP_INFO } from "@/lib/appInfo";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });
 
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const figtree = localFont({
+  src: "./fonts/figtree.woff2",
+  weight: "300 900",
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "100 800",
   variable: "--font-mono",
   display: "swap",
 });
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(APP_INFO.siteUrl),
   title: "AI Scan 3D: Escáner LiDAR 3D para iPhone y iPad",
   description:
-    "Convierte tu iPhone o iPad Pro con LiDAR en un escáner 3D privado en el dispositivo. Referencias CAD aproximadas, STL en milímetros reales, USDZ, OBJ, PLY y CAD JSON. Gratis y sin cuenta.",
+    "Escanea objetos y habitaciones con LiDAR en iPhone o iPad. Prueba el visor 3D y aprende a capturar, revisar medidas y elegir el formato de exportación.",
   keywords: [
     "AI Scan 3D",
     "VoxelScan",
@@ -51,15 +51,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Scan 3D: Escáner LiDAR 3D para iPhone y iPad",
     description:
-      "Escanea objetos y habitaciones con LiDAR en el dispositivo. Exporta STL en milímetros reales, USDZ, OBJ, PLY y CAD JSON. Gratis y 100% local.",
+      "Escanea objetos y habitaciones con LiDAR en iPhone o iPad. Prueba el visor 3D y aprende a capturar, revisar medidas y elegir el formato de exportación.",
     url: APP_INFO.siteUrl,
     siteName: "AI Scan 3D",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=guide",
         width: 1200,
         height: 630,
-        alt: "AI Scan 3D: Escáner LiDAR 3D para iPhone, iPad Pro e iPhone Duo",
+        alt: "AI Scan 3D muestra un florero en color y en vista de malla",
       },
     ],
     locale: "es_MX",
@@ -70,8 +70,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Scan 3D: Escáner LiDAR 3D para iPhone y iPad",
     description:
-      "Referencias CAD aproximadas, STL en milímetros, USDZ, OBJ, PLY y CAD JSON en el dispositivo.",
-    images: ["/og-image.png"],
+      "Escanea objetos y habitaciones con LiDAR en iPhone o iPad. Prueba el visor 3D y aprende a capturar, revisar medidas y elegir el formato de exportación.",
+    images: ["/og-image.png?v=guide"],
   },
   robots: {
     index: true,
@@ -91,17 +91,12 @@ const structuredData = {
   name: APP_INFO.name,
   alternateName: APP_INFO.formerName,
   description:
-    "On-device LiDAR 3D scanner for iPhone and iPad. Export STL in millimetres, USDZ, OBJ, PLY, and CAD JSON references privately.",
+    "On-device LiDAR 3D scanner for iPhone and iPad. Inspect approximate measurements and export STL, USDZ, OBJ, PLY or CAD JSON references.",
   operatingSystem: APP_INFO.minOs,
-  applicationCategory: "UtilitiesApplication",
-  softwareVersion: APP_INFO.version,
+  applicationCategory: "ProductivityApplication",
+  isAccessibleForFree: false,
   inLanguage: ["en", "es", "fr", "pt-BR", "ja", "zh-Hans"],
   downloadUrl: APP_INFO.appStoreUrl,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
   author: {
     "@type": "Organization",
     name: "NEXTECH.IA",

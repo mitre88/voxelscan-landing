@@ -32,12 +32,12 @@ export function AppStoreQrCode({
     return { moduleCount: count, pathD: d };
   }, []);
 
-  const quiet = 3;
+  const quiet = 4;
   const viewBoxSize = moduleCount + quiet * 2;
 
   return (
     <div
-      className={`inline-flex items-center justify-center rounded-2xl bg-white p-2.5 ring-1 ring-black/10 ${className}`}
+      className={`inline-flex items-center justify-center rounded-2xl bg-white p-1 ring-1 ring-black/10 ${className}`}
       style={{ width: size, height: size }}
     >
       <svg
